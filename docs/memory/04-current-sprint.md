@@ -40,7 +40,7 @@ Recent commits (`git log --oneline -15`): bb7e56d docs D3 captures · 4a010d0 do
 | Reels promo (BL-MKT-001) | done | | 2026-12-09 00:02:10: 20 s, 1080x1920 promo in `out/promo/` (gitignored), source in `video/promo/`; Sensei takes over the owner's TV footage (take over: analysis, cleaning, complete), English captions, -14 LUFS; owner reviewed and passed it 2026-12-09 |
 | L3a Scrub (BL-REL-002, BL-REL-005) | done | | 2026-12-09 00:10:00: `scripts/tv.ps1` picks the TV (-Tv, the single adb device, or asks) and finds adb on PATH or LOCALAPPDATA; install, restore-home, record, capture use it, no IP defaults; renderers read PLAYWRIGHT_DIR (default ~/lemo-opuscar), no user path; README notes; Meng To credit confirmed; build gate passed. restore-home.ps1 tested on the Hisense A4 2026-12-09: install (auto-picked TV), restore (Google TV home, Backdrop, launcher enabled, RAFAEL kept), install -SetHome -Screensaver back; leak guard hook `.githooks/pre-commit` and noreply identity; history squash prepared (ADR-012) |
 | L3b History swap (ADR-012) | done | d7b1900 | 2026-12-09: old repo renamed `bhurn02/rafael-hub-archive` (private, full history); new private `bhurn02/rafael-hub` holds one commit under the noreply author; local main follows it. Commit SHAs above this row live only in the archive and the bundle |
-| L3c Release | open | | repo description and topics (owner approves), v1.0 release with `RAFAEL.apk`, owner flips to public |
+| L3c Release | done | 0cdec97 | 2026-12-09: description (series in English and Japanese) and 11 topics set; v1.0 release with `RAFAEL.apk` (SHA-256 A36BA712...2C95), repo still private; owner flips to public |
 | L4 Distribution kit | open | | |
 
 ## Done: BL-MKT-001 (queued by the owner 2026-12-08 23:40:04)

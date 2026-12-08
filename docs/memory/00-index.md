@@ -16,8 +16,8 @@
 
 ## Now
 
-- **Active:** project-studio `launch` L3c: repo metadata and v1.0 release (`docs/rafael-hub/04-launch-plan.md`)
-- **Resume:** 1. owner approves repo description and topics; 2. v1.0 release with `RAFAEL.apk`; 3. owner flips `bhurn02/rafael-hub` to public; then L4
+- **Active:** L3 done; owner makes `bhurn02/rafael-hub` public, then project-studio `launch` L4 distribution kit
+- **Resume:** 1. owner flips the repo to public; 2. L4 drafts (Reddit, Show HN, awesome lists, FB, Threads, IG captions)
 - **Queued decisions:** none
 - **Open items:** 3 in `04-current-sprint.md`
 
