@@ -1,6 +1,6 @@
 # 00 Memory Index (always loaded)
 
-**Updated:** 2026-12-09 00:30:00 (L3b history swap)
+**Updated:** 2026-12-09 00:28:52 (L4 distribution kit)
 **How it works:** like a skill. This file and `03-rules.md` load every session through `AGENTS.md` and `CLAUDE.md`. The index files below hold one line per item; detail files open only when the task touches them.
 
 ## Files
@@ -16,8 +16,8 @@
 
 ## Now
 
-- **Active:** L3 done; owner makes `bhurn02/rafael-hub` public, then project-studio `launch` L4 distribution kit
-- **Resume:** 1. owner flips the repo to public; 2. L4 drafts (Reddit, Show HN, awesome lists, FB, Threads, IG captions)
+- **Active:** launch run done (L1 to L4); repo public; L4 drafts await the owner word for word
+- **Resume:** owner posts L4 drafts in checklist order (`docs/rafael-hub/04-launch-plan.md`, L4); re-render the promo for FB/Threads/IG
 - **Queued decisions:** none
 - **Open items:** 3 in `04-current-sprint.md`
 
