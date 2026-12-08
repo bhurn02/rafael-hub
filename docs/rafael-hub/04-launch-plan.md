@@ -5,7 +5,7 @@
 
 ## 1. Who it is for
 
-**Primary: anime fans of *That Time I Got Reincarnated as a Slime* (Tensei Shitara Slime Datta Ken, Tensura) who want Rafael, the Great Sage, running their TV.** They own an Android TV or Google TV, watch through Stremio, Nuvio, YouTube or Bilibili, and may never have opened a terminal. They find things on r/TenseiSlime, anime Facebook groups, Instagram and Threads reels, and r/AndroidTV. (source: owner, launch intake 2026-12-08 19:16:07; app list from `MainActivity.java:46-49`)
+**Primary: anime fans of *That Time I Got Reincarnated as a Slime* (転生したらスライムだった件, Tensei Shitara Slime Datta Ken, Tensura) who want Rafael, the Great Sage, running their TV.** Naming: wherever Rafael, the Great Sage, is named for the public, name the series too, in English and Japanese, so people outside the fandom recognize him (owner, 2026-12-09). They own an Android TV or Google TV, watch through Stremio, Nuvio, YouTube or Bilibili, and may never have opened a terminal. They find things on r/TenseiSlime, anime Facebook groups, Instagram and Threads reels, and r/AndroidTV. (source: owner, launch intake 2026-12-08 19:16:07; app list from `MainActivity.java:46-49`)
 
 **Secondary: tinkerers with a coding agent** (Claude Code, Cursor, Codex, Grok, Gemini CLI) who want to point the agent at a repo and get a themed home screen on their own TV model. They look on GitHub, Hacker News and AI-tool directories. (source: owner, launch intake)
 
@@ -62,7 +62,7 @@ Every skill and tool the build used, verified against the session transcript (20
 
 | Credit | Used for | Evidence |
 |---|---|---|
-| [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) (motion-graphics film skill) | The **hologram-hud** style guide behind the RAFAEL HUD look; its voice tools installed Kokoro | loaded 03:41; mockup "rebuilt in the hologram-hud style" 03:46 |
+| [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) (motion-graphics film skill) | The **hologram-hud** style guide behind the Great Sage HUD look; its voice tools installed Kokoro | loaded 03:41; mockup "rebuilt in the hologram-hud style" 03:46 |
 | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (motion-graphics skill and gallery) | Motion references from its gallery (orbit-ring title, ambient moves) | installed and browsed 03:31 to 03:36 |
 | Meng To's `url-to-motion-design` skill | The method for the voice core: rebuild the look of reference frames as an original scene | 04:37 to 04:42; source confirmed by the owner 2026-12-09: https://github.com/mengto/skills |
 | `frontend-design` | Direction for the first Sage HUD mockup | 03:13 |

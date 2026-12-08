@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Summon Rafael, the Great Sage, as your Android TV home screen.</b><br>
-  A fan-made theme for <i>That Time I Got Reincarnated as a Slime</i> (Tensei Shitara Slime Datta Ken): an animated voice core that speaks, listens when you hold OK, reads out what you focus, and frees your TV's memory for real.
+  A fan-made theme for <i>That Time I Got Reincarnated as a Slime</i> (転生したらスライムだった件, <i>Tensei Shitara Slime Datta Ken</i>): an animated voice core that speaks, listens when you hold OK, reads out what you focus, and frees your TV's memory for real.
 </p>
 
 <p align="center">
@@ -255,4 +255,4 @@ Tried it on another TV? Open an issue with the model and what worked, using the 
 
 [MIT](LICENSE) © 2026 kinetic.bhurn ([github.com/bhurn02](https://github.com/bhurn02)).
 
-RAFAEL Hub is an unofficial fan project. *That Time I Got Reincarnated as a Slime* and its characters belong to their creators and publishers; this project is not affiliated with or endorsed by them.
+RAFAEL Hub is an unofficial fan project. *That Time I Got Reincarnated as a Slime* (転生したらスライムだった件, *Tensei Shitara Slime Datta Ken*) and its characters belong to their creators and publishers; this project is not affiliated with or endorsed by them.
