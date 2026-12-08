@@ -1,6 +1,6 @@
 # 00 Memory Index (always loaded)
 
-**Updated:** 2026-12-09 00:10:00 (L3a scrub done)
+**Updated:** 2026-12-09 00:30:00 (L3b history swap)
 **How it works:** like a skill. This file and `03-rules.md` load every session through `AGENTS.md` and `CLAUDE.md`. The index files below hold one line per item; detail files open only when the task touches them.
 
 ## Files
@@ -16,8 +16,8 @@
 
 ## Now
 
-- **Active:** project-studio `launch` L3b: tested restore on the TV, repo metadata, v1.0 release (`docs/rafael-hub/04-launch-plan.md`)
-- **Resume:** 1. owner says yes to the GitHub swap (rename old repo to a private archive, new `rafael-hub`, push the squashed `main`, ADR-012); 2. repo description and topics; 3. v1.0 release with `RAFAEL.apk`
+- **Active:** project-studio `launch` L3c: repo metadata and v1.0 release (`docs/rafael-hub/04-launch-plan.md`)
+- **Resume:** 1. owner approves repo description and topics; 2. v1.0 release with `RAFAEL.apk`; 3. owner flips `bhurn02/rafael-hub` to public; then L4
 - **Queued decisions:** none
 - **Open items:** 3 in `04-current-sprint.md`
 

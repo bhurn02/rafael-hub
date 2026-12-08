@@ -19,4 +19,4 @@
 | [ADR-009](decisions/ADR-009-every-action-speaks-generic-lines.md) | 2026-12-08 | Every action speaks: generic pre-rendered lines, one-slot voice queue | built d3a4176 | |
 | [ADR-010](decisions/ADR-010-sensei-japanese-lines.md) | 2026-12-08 | "Call me Sensei": Japanese takes rendered with misaki phonemes | accepted | |
 | [ADR-011](decisions/ADR-011-edit-tile-for-favorite-options.md) | 2026-12-08 | EDIT tile ends the favorites row; options through All apps | built 84b6c1c | |
-| [ADR-012](decisions/ADR-012-public-history-squash-and-leak-guard.md) | 2026-12-09 | Public history squashed under a noreply author; pre-commit leak guard | accepted | |
+| [ADR-012](decisions/ADR-012-public-history-squash-and-leak-guard.md) | 2026-12-09 | Public history squashed under a noreply author; pre-commit leak guard | built d7b1900 | |
