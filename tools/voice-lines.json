@@ -1,0 +1,272 @@
+[
+{
+"id": "boot",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "System online. Welcome back."
+},
+{
+"id": "ram",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. Available memory is below two hundred megabytes. Closing background apps is recommended."
+},
+{
+"id": "storage",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Warning. Storage is almost full. Only three hundred megabytes remain."
+},
+{
+"id": "unstable",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Warning. System instability detected. An app has stopped responding. A restart is advised."
+},
+{
+"id": "network",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. Network connection lost. Attempting to reconnect."
+},
+{
+"id": "restored",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. Network connection restored."
+},
+{
+"id": "stremio",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Launching Stremio."
+},
+{
+"id": "nuvio",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Launching Nuvio."
+},
+{
+"id": "youtube",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Launching YouTube."
+},
+{
+"id": "bilibili",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Launching Bilibili."
+},
+{
+"id": "resume",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Resuming where you left off."
+},
+{
+"id": "clean",
+"text": "Clean up complete. Background apps closed, memory reclaimed.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "analysis",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Affirmative. Initiating home screen analysis."
+},
+{
+"id": "launch",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Launching application."
+},
+{
+"id": "notinstalled",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. That application is not installed."
+},
+{
+"id": "search",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Understood. Searching now."
+},
+{
+"id": "search_yt",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Understood. Searching YouTube."
+},
+{
+"id": "livetv",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Switching to live TV."
+},
+{
+"id": "settings",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Opening system settings."
+},
+{
+"id": "report",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Report. Here is the current system status."
+},
+{
+"id": "cleaning",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Understood. Stopping apps and clearing caches."
+},
+{
+"id": "clean_partial",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. Partial clean up complete. Allow RAFAEL on the debugging prompt for a full clean up."
+},
+{
+"id": "allapps",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Displaying all applications."
+},
+{
+"id": "inputs",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Displaying inputs."
+},
+{
+"id": "input",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Switching input."
+},
+{
+"id": "config",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Opening Rafael settings."
+},
+{
+"id": "fav_add",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Added to favorites."
+},
+{
+"id": "fav_remove",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Removed from favorites."
+},
+{
+"id": "fav_full",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. Favorites are full. Remove one first."
+},
+{
+"id": "move_left",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Moved left."
+},
+{
+"id": "move_right",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Moved right."
+},
+{
+"id": "stopped",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Application stopped."
+},
+{
+"id": "stop_fail",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. I could not stop it directly. Opening app info. Choose force stop."
+},
+{
+"id": "appinfo",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Opening app info."
+},
+{
+"id": "uninstall",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Opening uninstall. Confirm on the next screen."
+},
+{
+"id": "adb_prompt",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. On the TV prompt, tick always allow, then OK."
+},
+{
+"id": "adb_ok",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Answer. Permission granted. Clean up can now stop apps."
+},
+{
+"id": "adb_no",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. The TV did not allow RAFAEL."
+},
+{
+"id": "link_scan",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Scan the code with your phone to sign in."
+},
+{
+"id": "linked",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. Account linked. Continue watching is filling in."
+},
+{
+"id": "unlinked",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Account unlinked."
+},
+{
+"id": "trakt_keys",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. Trakt needs its API keys first."
+},
+{
+"id": "no_speech",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. Speech recognition is not available on this TV."
+},
+{
+"id": "mic",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. I need the microphone to listen."
+},
+{
+"id": "not_heard",
+"voice": "af_heart",
+"speed": 1.0,
+"text": "Notice. I did not catch that. Please try again."
+}
+]

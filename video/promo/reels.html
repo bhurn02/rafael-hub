@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>RAFAEL Reels promo (1080x1920, 20 s)</title>
+<!-- Rendered frame by frame by render.mjs: window.seek(t). Fonts are bundled; no CDN.
+     Footage frames come from ?foot=<file URL of a folder of f0001.jpg...>, kept outside the repo. -->
+<style>
+@font-face{font-family:"Rajdhani";font-weight:300;src:url("../../app/assets/fonts/Rajdhani-Light.ttf")}
+@font-face{font-family:"Rajdhani";font-weight:500;src:url("../../app/assets/fonts/Rajdhani-Medium.ttf")}
+@font-face{font-family:"Rajdhani";font-weight:600 700;src:url("../../app/assets/fonts/Rajdhani-SemiBold.ttf")}
+@font-face{font-family:"Share Tech Mono";src:url("../../app/assets/fonts/ShareTechMono-Regular.ttf")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse 95% 62% at 50% 48%,#5A2A06 0%,#2A1003 48%,#0B0502 88%);color:#FFF6E2;font-family:Rajdhani,sans-serif}
+.abs{position:absolute}
+#coreWrap{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+#dim{position:absolute;inset:0;background:#0B0502;opacity:0}
+.mono{font-family:"Share Tech Mono",monospace;letter-spacing:.15em}
+.word{position:absolute;left:0;right:0;text-align:center;font-weight:300;letter-spacing:.4em;text-indent:.4em;color:#FFF6E2;text-shadow:0 0 18px rgba(255,190,70,.75),0 0 46px rgba(255,150,40,.45)}
+.label{position:absolute;left:0;right:0;text-align:center;color:#FFE9A8;font-size:34px}
+.card{position:absolute;left:60px;width:960px;border:2px solid hsla(40,100%,60%,.7);background:#000;box-shadow:0 0 0 8px rgba(12,6,0,.55),0 0 60px rgba(255,170,60,.35);overflow:hidden}
+.card img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.brk{position:absolute;width:44px;height:44px;border-color:#FFE9A8;border-style:solid}
+.head{position:absolute;left:70px;right:70px;text-align:center;font-weight:600;font-size:64px;line-height:1.08;color:#FFF6E2;text-shadow:0 2px 24px rgba(0,0,0,.8)}
+.head em{font-style:normal;color:#FFC53D}
+#sub{position:absolute;left:90px;right:90px;top:1330px;padding:22px 30px;background:rgba(12,6,0,.8);border:2px solid hsla(40,100%,60%,.55);font-weight:600;font-size:44px;line-height:1.2;text-align:center;opacity:0}
+#sub b{display:block;font-family:"Share Tech Mono",monospace;font-weight:400;font-size:28px;letter-spacing:.2em;color:#FFE9A8;margin-bottom:8px}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#FFF6E2 0%,rgba(255,190,70,.8) 35%,rgba(0,0,0,0) 75%);opacity:0;mix-blend-mode:screen}
+</style></head>
+<body>
+<div id="coreWrap"><div id="stage" style="position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 13%,#000 25%,#000 75%,rgba(0,0,0,0) 87%)"></div></div>
+<div id="dim"></div>
+
+<!-- A: intro -->
+<div id="A" class="abs" style="inset:0">
+  <div class="word" style="top:170px;font-size:120px">RAFAEL</div>
+  <div class="label mono" style="top:330px">VOICE CORE · ONLINE</div>
+</div>
+
+<!-- B: the owner's footage, on a real TV -->
+<div id="B" class="abs" style="inset:0;opacity:0">
+  <div class="head" id="bHead" style="top:250px"></div>
+  <div class="card" id="footCard" style="top:500px;height:622px"><img id="foot" alt=""></div>
+  <div class="label mono" style="top:1150px;font-size:28px;color:#FFC53D">LIVE · ANDROID TV</div>
+</div>
+
+<!-- D: end card -->
+<div id="D" class="abs" style="inset:0;opacity:0">
+  <div class="word" style="top:150px;font-size:132px">RAFAEL</div>
+  <div class="label mono" style="top:320px;font-size:36px;letter-spacing:.5em;text-indent:.5em">HUB</div>
+  <div class="head" style="top:1300px;font-size:60px">A home screen for<br><em>Android TV</em></div>
+  <div class="label" style="top:1470px;font-size:42px;color:#FFF6E2;font-weight:500">Paste one prompt. Your AI builds it.</div>
+</div>
+
+<div id="sub"><b id="subTag"></b><span id="subText"></span></div>
+<div id="flash"></div>
+
+<script>
+// Deterministic render: the core's own rAF loop is switched off; seek() sets --amp from env.txt.
+window.requestAnimationFrame = () => 0; window.cancelAnimationFrame = () => {};
+</script>
+<script src="../../web/voice-core/voice-core.js"></script>
+<script>
+const FPS = 30, DURATION = 20;
+const FOOT = new URLSearchParams(location.search).get('foot') || '';
+// Footage frames were extracted from 4.0 s of the source at 30 fps: frame = (sourceSeconds - 4) * 30 + 1.
+const SEGS = [
+  { at: 3.0, end: 7.9,  first: 163, head: 'Hold OK.<br><em>Talk</em> to Rafael.' },          // source 9.4 s: listening, then analysis
+  { at: 7.9, end: 16.3, first: 337, head: 'Say <em>take over</em>.<br>It cleans up for you.' }, // source 15.2 s: cleaning, complete
+];
+
+// Voice and sound timeline (seconds). render.mjs reads this to mix the audio.
+const TIMELINE = {
+  duration: DURATION,
+  voice: [
+    { clip: 'boot_ja',     at: 0.4,  tag: 'NOTICE', text: 'System online. Welcome back, Sensei.' },
+    { clip: 'analysis_ja', at: 3.25, tag: 'ANSWER', text: 'Understood, Sensei. Starting home screen analysis.' },
+    { clip: 'cleaning_ja', at: 8.1,  tag: 'ANSWER', text: 'Understood, Sensei. Stopping apps and clearing the cache.' },
+    { clip: 'clean_ja',    at: 13.0, tag: 'REPORT', text: 'Sensei, clean up is complete.' },
+  ],
+  sfx: [ { clip: 'boot', at: 0.0 }, { clip: 'move', at: 3.0 }, { clip: 'move', at: 7.9 }, { clip: 'lock', at: 16.3 } ],
+};
+window.TIMELINE = TIMELINE;
+
+const SCENES = { A: [0, 3.0], B: [3.0, 16.3], D: [16.3, 20] };
+const CUTS = [3.0, 7.9, 16.3];
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const fade = (t, [s, e], fin = 0.25, fout = 0.25) => Math.min(clamp((t - s) / fin), clamp((e - t) / fout));
+const $ = (id) => document.getElementById(id);
+
+const core = VoiceCore.mount($('stage'), { palette: 'gold', geometry: 'both', motion: true, scale: 0.72 });
+let ENV = {}, DUR = {};
+
+async function load() {
+  const txt = window.ENV_TXT || await (await fetch('../../app/assets/voice/env.txt')).text(); // render.mjs injects it (file:// blocks fetch)
+  for (const line of txt.split(/\r?\n/)) { const [id, v] = line.trim().split(/\s+/); if (v) ENV[id] = v.split(',').map(Number); }
+  for (const v of TIMELINE.voice) DUR[v.clip] = ENV[v.clip].length / FPS;
+  await document.fonts.ready;
+}
+window.ready = load();
+
+// Loudness at time t from the env rows, smoothed the way the app does (fast attack, slow release).
+function ampAt(t) {
+  let amp = 0.15;
+  const n = Math.round(t * FPS);
+  for (let i = 0; i <= n; i++) {
+    const tt = i / FPS; let target = 0.15 + 0.1 * Math.sin(tt * 1.3);
+    for (const v of TIMELINE.voice) {
+      const k = Math.floor((tt - v.at) * FPS), e = ENV[v.clip];
+      if (e && k >= 0 && k < e.length) target = Math.min(1, 0.2 + e[k] * 0.8);
+    }
+    amp += (target - amp) * (target > amp ? 0.35 : 0.12);
+  }
+  return amp;
+}
+
+window.seek = (t) => {
+  for (const an of document.getAnimations()) { an.pause(); an.currentTime = t * 1000 + 60000; }
+  core.element.style.setProperty('--amp', ampAt(t).toFixed(3));
+
+  // Core: low and big in the intro, pulled back and dimmed behind the footage, raised above the end card.
+  const back = ease((t - 2.8) / 0.5), end = ease((t - 16.1) / 0.7);
+  const wA = 1 - back, wB = back * (1 - end), wD = end;
+  const y = 110 * wA + 0 * wB - 170 * wD;
+  const s = (1.1 + 0.05 * ease(t / 3)) * wA + 0.95 * wB + (0.84 + 0.04 * ease((t - 16.3) / 3.7)) * wD;
+  $('coreWrap').style.transform = `translateY(${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
+  $('dim').style.opacity = clamp(0.62 * wB + clamp(1 - t / 0.6) + clamp((t - 19.5) / 0.5)).toFixed(3);
+
+  for (const k in SCENES) $(k).style.opacity = fade(t, SCENES[k], k === 'A' ? 0.6 : 0.3, k === 'D' ? 0.01 : 0.3).toFixed(3);
+  $('A').style.transform = `translateY(${((1 - ease(t / 1.2)) * 30).toFixed(1)}px)`;
+  $('D').style.transform = `translateY(${((1 - ease((t - 16.3) / 0.8)) * 30).toFixed(1)}px)`;
+
+  // B: the owner's footage, frame for frame, in two segments, each with a slow push in.
+  let seg = SEGS[0]; for (const g of SEGS) if (t >= g.at) seg = g;
+  if (FOOT && t < SCENES.B[1] + 0.35) {
+    const f = seg.first + Math.max(0, Math.round((t - seg.at) * FPS));
+    const src = FOOT + '/f' + String(f).padStart(4, '0') + '.jpg';
+    if ($('foot').getAttribute('src') !== src) $('foot').setAttribute('src', src);
+  }
+  if ($('bHead').innerHTML !== seg.head) $('bHead').innerHTML = seg.head;
+  $('bHead').style.opacity = ease((t - seg.at) / 0.3).toFixed(3);
+  $('foot').style.transform = `scale(${(1.0 + 0.07 * clamp((t - seg.at) / (seg.end - seg.at))).toFixed(4)})`;
+  $('footCard').style.transform = `translateY(${((1 - ease((t - 3.0) / 0.5)) * 60).toFixed(1)}px)`;
+
+  // Captions follow the voice clips.
+  let shown = null;
+  for (const v of TIMELINE.voice) if (t >= v.at - 0.1 && t < v.at + DUR[v.clip] + 0.5) shown = v;
+  if (shown) {
+    $('subTag').textContent = '《' + shown.tag + '》'; $('subText').textContent = shown.text;
+    $('sub').style.opacity = fade(t, [shown.at - 0.1, shown.at + DUR[shown.clip] + 0.5], 0.15, 0.25).toFixed(3);
+  } else $('sub').style.opacity = 0;
+
+  // Flash on each cut.
+  let fl = 0; for (const c of CUTS) fl = Math.max(fl, clamp(1 - Math.abs(t - c) / 0.18));
+  $('flash').style.opacity = (fl * 0.55).toFixed(3);
+};
+</script>
+</body></html>

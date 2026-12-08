@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TV Home – Rafael Hologram HUD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Rajdhani";font-weight:300;src:url("../app/assets/fonts/Rajdhani-Light.ttf")}
+@font-face{font-family:"Rajdhani";font-weight:500;src:url("../app/assets/fonts/Rajdhani-Medium.ttf")}
+@font-face{font-family:"Rajdhani";font-weight:600 700;src:url("../app/assets/fonts/Rajdhani-SemiBold.ttf")}
+@font-face{font-family:"Share Tech Mono";src:url("../app/assets/fonts/ShareTechMono-Regular.ttf")}
+@font-face{font-family:"Noto Sans Runic";src:url("fonts/NotoSansRunic-Regular.ttf")}
+</style>
+<style>
+body{margin:0;background:#010608}
+a{color:#7FE9FF}a:hover{color:#D6F8FF}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus{outline:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes yaw{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@keyframes lock{0%{transform:scale(1.9) rotate(45deg);opacity:.3}100%{transform:none;opacity:1}}
+@keyframes flash{0%,40%{background:rgba(255,255,255,.35)}100%{background:rgba(255,255,255,0)}}
+@keyframes bar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes rise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes drift{0%{transform:translate(0,0) rotate(var(--r));opacity:0}15%{opacity:.85}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@keyframes pulse{50%{opacity:.85;transform:scale(.95)}}
+.drift{animation:drift 8s linear infinite}
+.pulse{animation:pulse 4s ease-in-out infinite}
+.spin{animation:spin 52s linear infinite;transform-origin:center;transform-box:fill-box}
+.spinr{animation:spinr 80s linear infinite;transform-origin:center;transform-box:fill-box}
+.yaw{animation:yaw 9s linear infinite;transform-origin:center;transform-box:fill-box}
+.lock{animation:lock .22s cubic-bezier(.33,1,.68,1) both}
+.flash{animation:flash .14s linear .22s both}
+.bar{animation:bar .38s ease-in-out infinite;transform-origin:center}
+.rise{animation:rise .12s ease-out both}
+@keyframes fadein{0%{opacity:0}100%{opacity:1}}
+.hud{transition:opacity .9s ease,transform .9s ease,filter .9s ease}
+.saver .hud{opacity:0;transform:scale(.97);filter:blur(6px);pointer-events:none}
+@keyframes raysw{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes raysb{0%,100%{opacity:.75}50%{opacity:1}}
+.raysA{transform-box:view-box;transform-origin:960px 350px;animation:raysw 240s linear infinite,raysb 7s ease-in-out infinite}
+.raysB{transform-box:view-box;transform-origin:960px 350px;animation:raysw 360s linear infinite reverse,raysb 11s ease-in-out -4s infinite}
+.sphere{transition:transform 1.4s cubic-bezier(.33,1,.68,1)}
+.saver .sphere{transform:scale(1.08)}
+@keyframes sweep{0%{transform:translateY(-120px);opacity:0}15%{opacity:1}100%{transform:translateY(1100px);opacity:0}}
+.sweep{animation:sweep 1.1s cubic-bezier(.33,1,.68,1) both}
+.fadein{animation:fadein .9s ease both}
+</style>
+</helmet>
+<div onKeyDown="{{ onNav }}" onMouseMove="{{ poke }}" onMouseDown="{{ poke }}" class="{{rootCls}}" style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: {{stage}}; color: #E6FBFF; font-family: 'Rajdhani', system-ui, sans-serif">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 45% 50% at 26% 62%, rgba(40,170,120,0.38) 0%, rgba(0,0,0,0) 70%), radial-gradient(ellipse 50% 45% at 80% 30%, rgba(30,130,170,0.42) 0%, rgba(0,0,0,0) 70%), radial-gradient(ellipse 35% 40% at 50% 34%, rgba(150,210,110,0.3) 0%, rgba(0,0,0,0) 70%), #02090B"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: {{bokeh}}; filter: blur(14px)"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.85) 1px, rgba(0,0,0,0) 1.6px), radial-gradient(circle, rgba(255,255,255,0.5) 1px, rgba(0,0,0,0) 1.5px), radial-gradient(circle, rgba(200,255,240,0.6) 1.2px, rgba(0,0,0,0) 2px); background-size: 97px 89px, 151px 137px, 233px 211px; background-position: 0 0, 40px 60px, 120px 20px"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle, {{dot}} 1.2px, rgba(0,0,0,0) 1.6px); background-size: 48px 48px; opacity: 0.45"></div>
+  <div aria-hidden="true" style="position: absolute; left: 1360px; top: 90px; width: 560px; height: 560px; border-radius: 50%; background: conic-gradient(from 60deg, rgba(0,0,0,0) 0deg, rgba(255,60,90,0.5) 18deg, rgba(255,210,60,0.55) 30deg, rgba(80,255,140,0.5) 42deg, rgba(60,170,255,0.5) 54deg, rgba(170,90,255,0.45) 66deg, rgba(0,0,0,0) 84deg, rgba(0,0,0,0) 360deg); -webkit-mask: radial-gradient(circle, rgba(0,0,0,0) 60%, #000 62%, #000 66%, rgba(0,0,0,0) 70%); mask: radial-gradient(circle, rgba(0,0,0,0) 60%, #000 62%, #000 66%, rgba(0,0,0,0) 70%); filter: blur(3px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: -160px; top: -220px; width: 640px; height: 640px; border-radius: 50%; background: conic-gradient(from 150deg, rgba(0,0,0,0) 0deg, rgba(255,60,90,0.4) 16deg, rgba(255,210,60,0.45) 28deg, rgba(80,255,140,0.4) 40deg, rgba(60,170,255,0.4) 52deg, rgba(0,0,0,0) 70deg, rgba(0,0,0,0) 360deg); -webkit-mask: radial-gradient(circle, rgba(0,0,0,0) 61%, #000 63%, #000 66%, rgba(0,0,0,0) 69%); mask: radial-gradient(circle, rgba(0,0,0,0) 61%, #000 63%, #000 66%, rgba(0,0,0,0) 69%); filter: blur(3px)"></div>
+
+  <div aria-hidden="true" ref="{{ setCore }}" style="position: absolute; inset: 0"></div>
+
+  <div style="position: absolute; inset: 0; transform: translateY({{scrollY}}px); transition: transform .55s cubic-bezier(.33,1,.68,1)">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%); pointer-events: none"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 44px; top: 44px; width: 46px; height: 46px; border-top: 2px solid {{line}}; border-left: 2px solid {{line}}"></div>
+  <div aria-hidden="true" style="position: absolute; right: 44px; top: 44px; width: 46px; height: 46px; border-top: 2px solid {{line}}; border-right: 2px solid {{line}}"></div>
+  <div aria-hidden="true" style="position: absolute; left: 44px; bottom: 44px; width: 46px; height: 46px; border-bottom: 2px solid {{line}}; border-left: 2px solid {{line}}"></div>
+  <div aria-hidden="true" style="position: absolute; right: 44px; bottom: 44px; width: 46px; height: 46px; border-bottom: 2px solid {{line}}; border-right: 2px solid {{line}}"></div>
+  <div aria-hidden="true" style="position: absolute; left: 110px; right: 110px; top: 44px; height: 10px; background-image: linear-gradient(90deg, {{lineSoft}} 1px, transparent 1px); background-size: 24px 10px"></div>
+
+  <header class="hud" style="position: absolute; left: 110px; top: 66px; display: flex; flex-direction: column; gap: 4px">
+    <div style="font-size: 64px; font-weight: 300; letter-spacing: 26px; line-height: 1">{{title}}</div>
+    <div style="font-family: 'Share Tech Mono', monospace; font-size: 20px; letter-spacing: 3px; color: {{line}}">// HOME SCAN · HISENSE A4</div>
+  </header>
+
+  <div class="hud" style="position: absolute; left: 640px; top: 66px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+    <span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 3px; color: #7FA9B3">MOCKUP · ARROWS / CLICK SELECT · ENTER OR DOUBLE-CLICK OPENS</span>
+    <div style="display: flex; gap: 8px">
+      <sc-for list="{{ demos }}" as="d" hint-placeholder-count="6">
+        <button onClick="{{d.fire}}" style="height: 44px; padding: 0 14px; background: rgba(1,8,12,0.72); border: 1px solid {{lineSoft}}; font-size: 17px; font-weight: 600; letter-spacing: 1px; color: #CFF6FF">{{d.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <sc-for list="{{ saverCtl }}" as="v" hint-placeholder-count="3">
+        <button onClick="{{v.fire}}" style="height: 44px; padding: 0 14px; background: rgba(1,8,12,0.72); border: 1px solid {{v.border}}; font-size: 17px; font-weight: 600; letter-spacing: 1px; color: {{v.color}}">{{v.label}}</button>
+      </sc-for>
+      <span style="font-family: 'Share Tech Mono', monospace; font-size: 15px; letter-spacing: 2px; color: #7FA9B3; min-width: 150px">{{saverIn}}</span>
+    </div>
+  </div>
+
+  <div class="hud" style="position: absolute; right: 110px; top: 66px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+    <div style="font-family: 'Share Tech Mono', monospace; font-size: 52px; line-height: 1">{{time}}</div>
+    <div style="font-family: 'Share Tech Mono', monospace; font-size: 20px; letter-spacing: 2px; color: {{line}}">{{status}}</div>
+  </div>
+
+  <div class="hud" style="position: absolute; left: 110px; top: 190px; width: 360px; display: flex; flex-direction: column; gap: 18px">
+    <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+      <div style="position: relative; height: 82px; box-sizing: border-box; padding: 10px 18px; display: flex; flex-direction: column; justify-content: center; gap: 2px; background: rgba(1,8,12,0.72); border: 1px solid {{lineSoft}}">
+        <span aria-hidden="true" style="position: absolute; top: -1px; left: -1px; width: 10px; height: 10px; border-top: 2px solid {{line}}; border-left: 2px solid {{line}}"></span>
+        <span aria-hidden="true" style="position: absolute; bottom: -1px; right: -1px; width: 10px; height: 10px; border-bottom: 2px solid {{line}}; border-right: 2px solid {{line}}"></span>
+        <span style="font-size: 17px; font-weight: 600; letter-spacing: 3px; color: #9FC9D3">{{c.label}}</span>
+        <span style="font-family: 'Share Tech Mono', monospace; font-size: 32px; line-height: 1; color: {{c.color}}">{{c.value}}<span style="font-size: 18px; color: #9FC9D3"> {{c.unit}}</span></span>
+      </div>
+    </sc-for>
+  </div>
+
+  <section class="hud" style="position: absolute; right: 110px; top: 190px; width: 400px; box-sizing: border-box; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; background: rgba(1,8,12,0.72); border: 1px solid {{lineSoft}}">
+    <span aria-hidden="true" style="position: absolute; top: -1px; left: -1px; width: 10px; height: 10px; border-top: 2px solid {{line}}; border-left: 2px solid {{line}}"></span>
+    <span aria-hidden="true" style="position: absolute; bottom: -1px; right: -1px; width: 10px; height: 10px; border-bottom: 2px solid {{line}}; border-right: 2px solid {{line}}"></span>
+    <div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; letter-spacing: 3px; color: {{line}}">RAFAEL // ANALYSIS</div>
+    <sc-for list="{{ log }}" as="ln" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 700; letter-spacing: 3px; color: {{line}}">《{{ln.tag}}》</span>
+        <span style="font-size: 22px; font-weight: 500; line-height: 1.3; color: #DDF7FF">{{ln.text}}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <section class="hud" style="position: absolute; left: 110px; right: 110px; top: 640px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <div style="width: 1180px; display: flex; align-items: baseline; gap: 16px">
+      <span style="font-size: 20px; font-weight: 600; letter-spacing: 4px; color: #9FC9D3">RECENT</span>
+      <span style="font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 3px; color: #5F8993">RECENTLY USED · 05</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, 220px); gap: 20px">
+      <sc-for list="{{ shows }}" as="s" hint-placeholder-count="5">
+        <button data-nav="1" data-row="0" onFocus="{{s.pick}}" onClick="{{s.open}}" aria-label="Open {{s.title}}" style="position: relative; padding: 0; background: transparent; border: none; text-align: left; display: flex; flex-direction: column; gap: 6px; opacity: {{s.op}}; filter: {{s.filter}}; transform: scale({{s.scale}}); transition: opacity .25s ease, filter .25s ease, transform .25s cubic-bezier(.33,1,.68,1)">
+          <div style="position: relative; width: 220px; height: 124px; box-sizing: border-box; border: 1px solid {{s.border}}; background: {{s.art}}; overflow: hidden">
+            <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; letter-spacing: 2px; color: {{s.ink}}">{{s.title}}</div>
+            <sc-if value="{{ s.selected }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" class="flash" style="position: absolute; inset: 0"></div></sc-if>
+          </div>
+          <span style="font-size: 19px; font-weight: 600; line-height: 1.1; color: #DDF7FF">{{s.title}}</span>
+          <sc-if value="{{ s.selected }}" hint-placeholder-val="{{ false }}">
+            <div aria-hidden="true" class="lock" style="position: absolute; left: -8px; top: -8px; width: 236px; height: 140px; pointer-events: none">
+              <span style="position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-top: 3px solid {{hot}}; border-left: 3px solid {{hot}}"></span>
+              <span style="position: absolute; top: 0; right: 0; width: 20px; height: 20px; border-top: 3px solid {{hot}}; border-right: 3px solid {{hot}}"></span>
+              <span style="position: absolute; bottom: 0; left: 0; width: 20px; height: 20px; border-bottom: 3px solid {{hot}}; border-left: 3px solid {{hot}}"></span>
+              <span style="position: absolute; bottom: 0; right: 0; width: 20px; height: 20px; border-bottom: 3px solid {{hot}}; border-right: 3px solid {{hot}}"></span>
+            </div>
+          </sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="hud" style="position: absolute; left: 110px; right: 110px; top: 884px; display: flex; gap: 16px">
+    <sc-for list="{{ apps }}" as="a" hint-placeholder-count="8">
+      <button data-nav="1" data-row="1" onFocus="{{a.pick}}" onClick="{{a.open}}" style="position: relative; flex: {{a.flex}}; min-width: 0; height: 64px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: {{a.bg}}; border: 1px solid {{a.border}}">
+        <span style="font-size: {{a.size}}; font-weight: 600; letter-spacing: 2px; line-height: 1">{{a.name}}</span>
+        <span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 2px; color: #7FA9B3">{{a.code}}</span>
+        <sc-if value="{{ a.selected }}" hint-placeholder-val="{{ false }}">
+          <div aria-hidden="true" class="lock" style="position: absolute; inset: -8px; pointer-events: none">
+            <span style="position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-top: 3px solid {{hot}}; border-left: 3px solid {{hot}}"></span>
+            <span style="position: absolute; bottom: 0; right: 0; width: 18px; height: 18px; border-bottom: 3px solid {{hot}}; border-right: 3px solid {{hot}}"></span>
+          </div>
+        </sc-if>
+      </button>
+    </sc-for>
+  </section>
+
+  <section class="hud" style="position: absolute; left: 110px; right: 110px; top: 1000px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: baseline; gap: 16px">
+      <span style="font-size: 22px; font-weight: 600; letter-spacing: 4px">CONTINUE WATCHING</span>
+      <span style="font-family: 'Share Tech Mono', monospace; font-size: 15px; letter-spacing: 3px; color: #7FA9B3">{{watchHint}}</span>
+    </div>
+    <div style="display: flex; gap: 24px">
+      <sc-for list="{{ watch }}" as="w" hint-placeholder-count="8">
+        <button data-nav="1" data-row="2" onFocus="{{w.pick}}" onClick="{{w.open}}" aria-label="Resume {{w.title}} {{w.ep}} on {{w.app}}" style="position: relative; flex: none; width: 178px; padding: 0; background: transparent; border: none; text-align: left; display: flex; flex-direction: column; gap: 8px; opacity: {{w.op}}; transition: opacity .25s ease">
+          <div style="position: relative; width: 178px; height: 267px; box-sizing: border-box; border: 1px solid {{w.border}}; background: {{w.art}}; overflow: hidden">
+            <div aria-hidden="true" style="position: absolute; left: 14px; right: 14px; bottom: 38px; font-size: 26px; font-weight: 700; line-height: 1.05; letter-spacing: 1px; color: rgba(255,255,255,0.92)">{{w.title}}</div>
+            <span style="position: absolute; top: 8px; left: 8px; padding: 2px 8px; background: rgba(1,8,12,0.8); font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 2px; color: #CFF6FF">{{w.app}}</span>
+            <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,0.18)"><div style="width: {{w.pct}}; height: 5px; background: {{gold}}"></div></div>
+          </div>
+          <span style="font-size: 18px; font-weight: 600; line-height: 1.1; color: #9FC9D3">{{w.ep}}</span>
+          <sc-if value="{{ w.selected }}" hint-placeholder-val="{{ false }}">
+            <div aria-hidden="true" class="lock" style="position: absolute; left: -8px; top: -8px; width: 194px; height: 283px; pointer-events: none">
+              <span style="position: absolute; top: 0; left: 0; width: 22px; height: 22px; border-top: 3px solid {{hot}}; border-left: 3px solid {{hot}}"></span>
+              <span style="position: absolute; top: 0; right: 0; width: 22px; height: 22px; border-top: 3px solid {{hot}}; border-right: 3px solid {{hot}}"></span>
+              <span style="position: absolute; bottom: 0; left: 0; width: 22px; height: 22px; border-bottom: 3px solid {{hot}}; border-left: 3px solid {{hot}}"></span>
+              <span style="position: absolute; bottom: 0; right: 0; width: 22px; height: 22px; border-bottom: 3px solid {{hot}}; border-right: 3px solid {{hot}}"></span>
+            </div>
+          </sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+  </div>
+
+  <sc-if value="{{ hasSub }}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="rise" style="position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); max-width: 1560px; white-space: nowrap; box-sizing: border-box; padding: 12px 28px; display: flex; align-items: center; gap: 22px; background: rgba(1,8,12,0.82); border: 1px solid {{subBorder}}">
+      <span aria-hidden="true" style="position: absolute; top: -1px; left: -1px; width: 14px; height: 14px; border-top: 2px solid {{subColor}}; border-left: 2px solid {{subColor}}"></span>
+      <span aria-hidden="true" style="position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px; border-bottom: 2px solid {{subColor}}; border-right: 2px solid {{subColor}}"></span>
+      <div aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 34px">
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
+          <span class="{{b.cls}}" style="width: 4px; height: 34px; background: {{subColor}}; animation-delay: {{b.delay}}"></span>
+        </sc-for>
+      </div>
+      <span style="flex: none; font-size: 24px; font-weight: 700; letter-spacing: 3px; color: {{subColor}}">《{{subTag}}》</span>
+      <span style="font-size: 28px; font-weight: 500; line-height: 1.2; color: #F2FCFF">{{subText}}</span>
+    </div>
+  </sc-if>
+  <sc-if value="{{ hasCfg }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(1,6,8,0.88)">
+      <div role="dialog" aria-label="Rafael settings" style="position: relative; width: 720px; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 16px; background: rgba(1,8,12,0.92); border: 1px solid {{lineSoft}}">
+        <span aria-hidden="true" style="position: absolute; top: -1px; left: -1px; width: 12px; height: 12px; border-top: 2px solid {{line}}; border-left: 2px solid {{line}}"></span>
+        <span aria-hidden="true" style="position: absolute; bottom: -1px; right: -1px; width: 12px; height: 12px; border-bottom: 2px solid {{line}}; border-right: 2px solid {{line}}"></span>
+        <div style="font-size: 44px; font-weight: 300; letter-spacing: 8px; line-height: 1">RAFAEL // SETTINGS</div>
+        <div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; letter-spacing: 3px; color: #7FA9B3">OK TOGGLE · BACK CLOSE</div>
+        <sc-for list="{{ cfgOpts }}" as="o" hint-placeholder-count="4">
+          <button onClick="{{o.toggle}}" style="height: 72px; box-sizing: border-box; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; background: rgba(1,8,12,0.72); border: 1px solid {{lineSoft}}; text-align: left">
+            <span style="font-size: 28px; font-weight: 600; color: #E6FBFF">{{o.label}}</span>
+            <span style="font-family: 'Share Tech Mono', monospace; font-size: 26px; color: {{o.color}}">{{o.value}}</span>
+          </button>
+        </sc-for>
+        <button onClick="{{closeCfg}}" style="height: 56px; background: transparent; border: 1px solid {{lineSoft}}; font-size: 22px; font-weight: 600; letter-spacing: 3px; color: #CFF6FF">CLOSE</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasSaver }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{closeSaver}}" aria-label="Exit screensaver" style="position: absolute; inset: 0; z-index: 20; padding: 0; border: none; background: transparent; text-align: left">
+      <div aria-hidden="true" class="sweep" style="position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, rgba(0,0,0,0), {{hot}}, rgba(0,0,0,0)); box-shadow: 0 0 24px 6px {{glow}}"></div>
+      <div class="fadein" style="position: absolute; left: 110px; bottom: 96px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-family: 'Share Tech Mono', monospace; font-size: 18px; letter-spacing: 3px; color: {{line}}">RAFAEL // STANDBY</span>
+        <span style="font-size: 120px; font-weight: 300; letter-spacing: 10px; line-height: 1; color: #E6FBFF">{{time}}</span>
+        <span style="font-family: 'Share Tech Mono', monospace; font-size: 22px; letter-spacing: 2px; color: #9FC9D3">{{saverDate}}</span>
+      </div>
+      <span class="fadein" style="position: absolute; right: 110px; bottom: 96px; font-family: 'Share Tech Mono', monospace; font-size: 15px; letter-spacing: 3px; color: #7FA9B3">PRESS ANY KEY · MOCKUP PREVIEW</span>
+    </button>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"hue":{"editor":"range","min":0,"max":360,"step":1,"default":172},"accent":{"editor":"range","min":0,"max":360,"step":1,"default":42},"motion":{"editor":"boolean","default":true},"sound":{"editor":"boolean","default":true},"$preview":{"width":1920,"height":1080}}'>
+/* Rafael voice core: same design the TV draws (rafael-launcher/web/voice-core/voice-core.js) */
+/*
+ * Rafael voice core: a pulsating, voice-reactive glyph-ring core. No dependencies.
+ *
+ *   const core = VoiceCore.mount(document.getElementById('stage'), { palette: 'gold', geometry: 'both' });
+ *   core.speak('voice/boot.ogg');      // plays the clip, the core pulses with its loudness
+ *   core.listen(true);                 // "listening" pulse, no audio
+ *   core.level(0.7);                   // or drive it yourself (0..1) from any audio source; null = automatic
+ *   core.destroy();
+ *
+ * The stage is drawn at 1920x1080 design units and scaled to fit its container (letterboxed).
+ * Options: palette 'gold' | 'teal', geometry 'diamond' | 'hexagram' | 'both', motion (default: follows
+ * prefers-reduced-motion), centerY (design units, default 520), scale (default 1).
+ */
+(function (root) {
+  'use strict';
+
+  const CSS = `
+.vcx{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;--amp:.15;transform-origin:0 0}
+.vcx>*{position:absolute;inset:0}
+.vcx svg{width:1920px;height:1080px}
+.vcx .o{transform-box:view-box;transform-origin:var(--cx) var(--cy)}
+@keyframes vcx-cw{to{transform:rotate(360deg)}}
+@keyframes vcx-ccw{to{transform:rotate(-360deg)}}
+@keyframes vcx-br{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes vcx-drift{0%{transform:translate(0,0) rotate(var(--r));opacity:0}12%{opacity:.9}100%{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r) + 220deg));opacity:0}}
+@keyframes vcx-tick{0%{transform:scale(1.35);opacity:0}40%{opacity:1}100%{transform:scale(.92);opacity:0}}
+@keyframes vcx-bok{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(8deg) scale(1.06)}}
+.vcx.m .cw1{animation:vcx-cw 240s linear infinite}.vcx.m .cw2{animation:vcx-cw 90s linear infinite}.vcx.m .cw3{animation:vcx-cw 14s linear infinite}
+.vcx.m .ccw1{animation:vcx-ccw 160s linear infinite}.vcx.m .ccw2{animation:vcx-ccw 300s linear infinite}.vcx.m .ccw3{animation:vcx-ccw 60s linear infinite}
+.vcx.m .br{animation:vcx-br 7s ease-in-out infinite}
+.vcx.m .drift{animation:vcx-drift 9s linear infinite;transform-box:fill-box;transform-origin:center}
+.vcx .tick{animation:vcx-tick 1.1s cubic-bezier(.33,1,.68,1) infinite}
+.vcx.m .bok{animation:vcx-bok 26s ease-in-out infinite;transform-origin:50% 48%}
+.vcx .st{stroke-dasharray:30 170;animation:vcx-streak 2s linear infinite}
+@keyframes vcx-streak{0%{stroke-dashoffset:200;opacity:0}15%{opacity:1}70%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.vcx .st1{animation-duration:2.1s}.vcx .st2{animation-duration:2.9s;animation-delay:-.9s}.vcx .st3{animation-duration:1.7s;animation-delay:-.5s}.vcx .st4{animation-duration:3.5s;animation-delay:-2.2s}
+.vcx:not(.m) .st{animation:none}
+.vcx .core{transform:scale(calc(.94 + var(--amp) * .2))}
+.vcx .rays{opacity:calc(.35 + var(--amp) * .65)}
+.vcx .halo{position:absolute;inset:auto;border-radius:50%;width:520px;height:520px;opacity:calc(.55 + var(--amp) * .45);transform:scale(calc(.9 + var(--amp) * .35))}
+.vcx .ringlit{opacity:calc(.6 + var(--amp) * .4)}
+.vcx .listen{display:none}.vcx.listening .listen{display:block}`;
+
+  const PALETTES = {
+    gold: { line: 'hsl(40,100%,60%)', hot: '#FFE9A8', glow: 'rgba(255,190,70,0.85)', band: 'hsla(186,70%,62%,0.55)', coreA: 'rgba(255,236,170,0.95)', coreB: 'rgba(255,150,30,0.45)', glowMid: 'rgba(255,150,40,0.45)', diaFill: 'rgba(60,24,0,0.35)',
+      ground: ['#5A2A06', '#2A1003', '#0B0502'], spots: ['40,200,190,.5', '40,170,220,.45', '255,170,60,.5', '40,200,170,.45', '255,210,120,.4', '255,190,90,.4'] },
+    teal: { line: 'hsl(172,100%,62%)', hot: '#D9FFF6', glow: 'rgba(90,255,220,0.8)', band: 'hsla(42,100%,62%,0.5)', coreA: 'rgba(225,255,240,0.95)', coreB: 'rgba(60,220,190,0.45)', glowMid: 'rgba(60,200,170,0.4)', diaFill: 'rgba(0,30,30,0.35)',
+      ground: ['#0C3A3A', '#06201F', '#02090B'], spots: ['255,180,70,.4', '40,170,220,.45', '40,220,180,.45', '255,190,90,.4', '120,255,220,.35', '40,200,220,.4'] },
+  };
+
+  /** Seeded geometry: the invented glyph script, rays, rings and petals. Same recipe as the TV app. */
+  function geometry(cx, cy) {
+    let seed = 7;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const f = (n) => n.toFixed(1);
+    const PARTS = [
+      [['M', 0, -18], ['L', 0, 14], ['Q', 0, 20, -6, 18]], [['M', 0, -18], ['Q', 6, -21, 9, -14]],
+      [['M', 0, -6], ['Q', 10, -6, 9, 2], ['Q', 8, 9, 0, 8]], [['M', 0, -2], ['Q', -10, -2, -9, 6], ['Q', -8, 12, 0, 12]],
+      [['M', -7, -2], ['L', 7, -6]], [['M', 0, -14], ['L', 4, -10], ['L', 0, -6], ['L', -4, -10], ['L', 0, -14]],
+      [['M', -8, -14], ['Q', -8, -20, 0, -18]], [['M', 2, 12], ['Q', 9, 12, 9, 19]], [['M', -6, 6], ['Q', 0, 2, 6, 6]],
+    ];
+    const glyphs = [];
+    for (let g = 0; g < 26; g++) {
+      const parts = [rnd() > 0.3 ? 0 : 1], n = 1 + Math.floor(rnd() * 3);
+      for (let k = 0; k < n; k++) { const p = 1 + Math.floor(rnd() * (PARTS.length - 1)); if (!parts.includes(p)) parts.push(p); }
+      if (parts[0] === 1) parts.unshift(0);
+      glyphs.push(parts.flatMap((i) => PARTS[i]));
+    }
+    const draw = (gl, map) => gl.map(([c, ...v]) => { const o = []; for (let i = 0; i < v.length; i += 2) { const [x, y] = map(v[i], v[i + 1]); o.push(f(x) + ' ' + f(y)); } return c + o.join(' '); }).join('');
+    const ring = (R, s, gap, off) => {
+      const n = Math.floor((2 * Math.PI * R) / (22 * s + gap)); let d = '';
+      for (let i = 0; i < n; i++) { const th = (i / n) * Math.PI * 2, ux = Math.cos(th), uy = Math.sin(th);
+        d += draw(glyphs[(i * 7 + off) % glyphs.length], (x, y) => [cx + (R - y * s) * ux - x * s * uy, cy + (R - y * s) * uy + x * s * ux]); }
+      return d;
+    };
+    const column = (x0, y0, y1, s) => { let d = '', i = 0; for (let y = y0; y <= y1; y += 46 * s) d += draw(glyphs[(i++ * 5 + 3) % glyphs.length], (x, yy) => [x0 + x * s, y + yy * s]); return d; };
+    const row = (x0, x1, y0, s) => { let d = '', i = 0; for (let x = x0; x <= x1; x += 24 * s) d += draw(glyphs[(i++ * 3 + 1) % glyphs.length], (xx, y) => [x + xx * s, y0 + y * s]); return d; };
+    let raysW = '', raysG = '';
+    for (let i = 0; i < 200; i++) {
+      const a = (i / 200) * Math.PI * 2 + rnd() * 0.02, r0 = 170 + rnd() * 120, r1 = 620 + rnd() * 1000;
+      const seg = 'M' + f(cx + Math.cos(a) * r0) + ' ' + f(cy + Math.sin(a) * r0) + 'L' + f(cx + Math.cos(a) * r1) + ' ' + f(cy + Math.sin(a) * r1);
+      if (i % 4 === 0) raysG += seg; else raysW += seg;
+    }
+    const poly = (n, r, jit, rot) => { let d = ''; for (let i = 0; i < n; i++) { const a = rot + (i / n) * Math.PI * 2, rr = r + (rnd() - 0.5) * jit; d += (i ? 'L' : 'M') + f(cx + Math.cos(a) * rr) + ' ' + f(cy + Math.sin(a) * rr); } return d + 'Z'; };
+    let burst = ''; const streaks = ['', '', '', ''];
+    for (let i = 0; i < 64; i++) { const a = (i / 64) * Math.PI * 2 + rnd() * 0.05, r0 = 10 + rnd() * 30, r1 = 70 + rnd() * 80; const seg = 'M' + f(cx + Math.cos(a) * r0) + ' ' + f(cy + Math.sin(a) * r0) + 'L' + f(cx + Math.cos(a) * r1) + ' ' + f(cy + Math.sin(a) * r1); burst += seg; streaks[(i * 5 + Math.floor(rnd() * 3)) % 4] += seg; }
+    let ticks = '';
+    for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2, r1 = i % 6 === 0 ? 236 : 218; ticks += 'M' + f(cx + Math.cos(a) * 196) + ' ' + f(cy + Math.sin(a) * 196) + 'L' + f(cx + Math.cos(a) * r1) + ' ' + f(cy + Math.sin(a) * r1); }
+    const petals = [];
+    for (let i = 0; i < 28; i++) {
+      const a = rnd() * Math.PI * 2, d = 200 + rnd() * 260, x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * 0.85, l = 8 + rnd() * 14;
+      petals.push({ d: 'M' + f(x) + ' ' + f(y) + 'q' + f(l * 0.5) + ' ' + f(-l * 0.35) + ' ' + f(l) + ' 0q' + f(-l * 0.5) + ' ' + f(l * 0.35) + ' ' + f(-l) + ' 0z',
+        style: '--dx:' + f(Math.cos(a) * (300 + rnd() * 300)) + 'px;--dy:' + f(Math.sin(a) * (240 + rnd() * 240)) + 'px;--r:' + f(rnd() * 360) + 'deg;animation-delay:-' + f(rnd() * 9) + 's' });
+    }
+    const dia = (r) => 'M' + cx + ' ' + (cy - r) + 'L' + (cx + r) + ' ' + cy + 'L' + cx + ' ' + (cy + r) + 'L' + (cx - r) + ' ' + cy + 'Z';
+    return {
+      bandOuter: ring(650, 2.7, 16, 2), ringInner: ring(331, 1.05, 6, 0), ringTiny: ring(470, 0.42, 5, 5),
+      strips: column(cx - 321, cy - 128, cy + 132, 0.5) + column(cx + 321, cy - 128, cy + 132, 0.5),
+      plates: row(cx - 34, cx + 34, cy - 304, 0.55) + row(cx - 34, cx + 34, cy + 304, 0.55),
+      raysW, raysG, burst, streaks, ticks, petals, dia400: dia(400), dia344: dia(344),
+      chev: 'M' + (cx - 360) + ' ' + (cy - 90) + 'L' + (cx - 450) + ' ' + cy + 'L' + (cx - 360) + ' ' + (cy + 90) + 'M' + (cx + 360) + ' ' + (cy - 90) + 'L' + (cx + 450) + ' ' + cy + 'L' + (cx + 360) + ' ' + (cy + 90),
+      triA: poly(3, 520, 0, -Math.PI / 2) + poly(3, 520, 0, Math.PI / 2), triB: poly(3, 430, 0, 0) + poly(3, 430, 0, Math.PI),
+      coreRing: poly(14, 158, 10, 0.1), coreRing2: poly(14, 140, 6, 0.32),
+    };
+  }
+
+  function markup(P, G, cx, cy, geo) {
+    const s = (cls, style, inner) => `<svg viewBox="0 0 1920 1080" aria-hidden="true" class="${cls}" style="${style}">${inner}</svg>`;
+    const bok = [[12, 20, 160], [88, 26, 200], [8, 78, 180], [90, 80, 190], [30, 8, 140], [70, 94, 150]]
+      .map(([x, y, r], i) => `radial-gradient(circle at ${x}% ${y}%, rgba(${P.spots[i]}) 0, rgba(0,0,0,0) ${r}px)`).join(',');
+    const plate = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(10,4,0,0.55)" stroke="${P.line}" stroke-width="2"/>`;
+    return `
+<div style="background:radial-gradient(circle at ${cx / 19.2}% ${cy / 10.8}%, ${P.ground[0]} 0%, ${P.ground[1]} 40%, ${P.ground[2]} 75%)"></div>
+<div class="bok" style="inset:-80px;background:${bok};filter:blur(18px)"></div>
+<div style="background:radial-gradient(circle at ${cx / 19.2}% ${cy / 10.8}%, ${P.glowMid} 0%, rgba(0,0,0,0) 46%)"></div>
+${s('', '', `<g class="o ccw2"><path d="${G.bandOuter}" fill="none" stroke="${P.band}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></g>
+  <circle cx="${cx}" cy="${cy}" r="560" fill="none" stroke="${P.line}" stroke-opacity=".35" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="720" fill="none" stroke="${P.line}" stroke-opacity=".25" stroke-width="1.5"/>`)}
+${s('rays', `mix-blend-mode:screen;filter:drop-shadow(0 0 6px ${P.glow})`, `<g class="o cw1"><path d="${G.raysW}" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/></g><g class="o ccw1"><path d="${G.raysG}" stroke="${P.line}" stroke-opacity=".8" stroke-width="3.2" fill="none"/></g>`)}
+${s('', `filter:drop-shadow(0 0 4px ${P.glow}) drop-shadow(0 0 16px ${P.glow})`, `
+  ${geo !== 'diamond' ? `<g class="o cw2"><path d="${G.triA}" fill="none" stroke="${P.line}" stroke-opacity=".75" stroke-width="3"/></g><g class="o ccw3"><path d="${G.triB}" fill="none" stroke="${P.line}" stroke-opacity=".55" stroke-width="2"/></g>` : ''}
+  ${geo !== 'hexagram' ? `<g class="o br"><path d="${G.dia400}" fill="${P.diaFill}" stroke="${P.line}" stroke-width="10"/><path d="${G.dia344}" fill="none" stroke="${P.hot}" stroke-opacity=".7" stroke-width="3"/>
+    <path d="${G.chev}" fill="none" stroke="${P.line}" stroke-width="8"/>${plate(cx - 338, cy - 148, 34, 296)}${plate(cx + 304, cy - 148, 34, 296)}${plate(cx - 42, cy - 324, 84, 40)}${plate(cx - 42, cy + 284, 84, 40)}
+    <path d="${G.strips}${G.plates}" fill="none" stroke="${P.hot}" stroke-width="1.6" stroke-linecap="round"/></g>` : ''}
+  <g class="ringlit"><circle cx="${cx}" cy="${cy}" r="296" fill="none" stroke="${P.line}" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="366" fill="none" stroke="${P.line}" stroke-width="2.5"/>
+    <g class="o cw2"><path d="${G.ringInner}" fill="none" stroke="${P.line}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="o ccw3"><path d="${G.ringTiny}" fill="none" stroke="${P.hot}" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round"/></g></g>`)}
+${s('listen', `filter:drop-shadow(0 0 8px ${P.glow})`, `<g class="o tick"><path d="${G.ticks}" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g><g class="o tick" style="animation-delay:-.55s"><path d="${G.ticks}" stroke="${P.line}" stroke-width="3" stroke-linecap="round" fill="none"/></g>`)}
+<div class="halo" style="left:${cx - 260}px;top:${cy - 260}px;background:radial-gradient(circle, #fff 0%, ${P.coreA} 20%, ${P.coreB} 42%, rgba(0,0,0,0) 70%)"></div>
+${s('core o', `filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 34px ${P.glow})`, `<g class="o cw3"><path d="${G.burst}" stroke="#fff" stroke-opacity=".22" stroke-width="1.6" fill="none"/>${G.streaks.map((d, i) => `<path class="st st${i + 1}" d="${d}" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/>`).join('')}</g>
+  <path d="${G.coreRing}" fill="none" stroke="#FFFDF4" stroke-width="16" stroke-linejoin="round"/><path d="${G.coreRing2}" fill="none" stroke="${P.hot}" stroke-opacity=".8" stroke-width="5" stroke-linejoin="round"/>`)}
+${s('', '', G.petals.map((p) => `<path class="drift" d="${p.d}" fill="#FFF8EC" fill-opacity=".85" style="${p.style}"/>`).join(''))}
+<div style="background:radial-gradient(ellipse 70% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)"></div>`;
+  }
+
+  function mount(container, opts) {
+    opts = opts || {};
+    if (!document.getElementById('vcx-style')) { const st = document.createElement('style'); st.id = 'vcx-style'; st.textContent = CSS; document.head.appendChild(st); }
+    const cx = 960, cy = opts.centerY ?? 520;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const el = document.createElement('div');
+    el.className = 'vcx' + ((opts.motion ?? !reduce) ? ' m' : '');
+    el.style.setProperty('--cx', cx + 'px'); el.style.setProperty('--cy', cy + 'px');
+    el.innerHTML = markup(PALETTES[opts.palette] || PALETTES.gold, geometry(cx, cy), cx, cy, opts.geometry || 'both');
+    if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
+    container.style.overflow = 'hidden';
+    container.appendChild(el);
+
+    const fit = () => { const w = container.clientWidth, h = container.clientHeight, s = Math.max(w / 1920, h / 1080) * (opts.scale ?? 1);
+      el.style.transform = `translate(-50%,-50%) scale(${s})`; el.style.transformOrigin = '50% 50%'; };
+    const ro = new ResizeObserver(fit); ro.observe(container); fit();
+
+    let amp = 0.15, mode = 'idle', manual = null, raf = 0, ctx = null, an = null, buf = null, audio = null, playAt = 0, heard = false;
+    const loop = (ms) => {
+      const t = ms / 1000;
+      let target = 0.15 + 0.1 * Math.sin(t * 1.3);
+      if (mode === 'listen') target = 0.4 + 0.22 * Math.sin(t * 4.2) + 0.1 * Math.sin(t * 11);
+      if (mode === 'speak') {
+        let rms = 0;
+        if (an) { an.getByteTimeDomainData(buf); for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; rms += v * v; } rms = Math.sqrt(rms / buf.length); }
+        if (rms > 0.01) heard = true;
+        target = (!heard && performance.now() - playAt > 400) ? 0.45 + 0.4 * Math.abs(Math.sin(t * 9) * Math.sin(t * 2.3)) : Math.min(1, 0.2 + rms * 4.5);
+      }
+      if (manual != null) target = Math.min(1, 0.2 + manual * 0.8);
+      amp += (target - amp) * (target > amp ? 0.35 : 0.12);
+      el.style.setProperty('--amp', amp.toFixed(3));
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    const api = {
+      element: el,
+      /** Play a clip (URL or HTMLAudioElement); resolves when it ends. Must start from a user gesture in browsers. */
+      speak(src) {
+        if (audio) audio.pause();
+        audio = typeof src === 'string' ? new Audio(src) : src;
+        mode = 'speak'; heard = false; playAt = performance.now();
+        try {
+          const A = window.AudioContext || window.webkitAudioContext;
+          if (A && !ctx) { ctx = new A(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(512); an.connect(ctx.destination); }
+          if (ctx) { if (ctx.state === 'suspended') ctx.resume(); if (!audio.__vcx) { ctx.createMediaElementSource(audio).connect(an); audio.__vcx = 1; } }
+        } catch (e) { an = null; }
+        return new Promise((done) => { const end = () => { mode = 'idle'; done(); }; audio.onended = end; audio.onerror = end; audio.play().catch(end); });
+      },
+      listen(on) { if (audio) audio.pause(); mode = on ? 'listen' : 'idle'; el.classList.toggle('listening', !!on); },
+      level(v) { manual = v == null ? null : Math.max(0, Math.min(1, v)); },
+      destroy() { cancelAnimationFrame(raf); ro.disconnect(); if (audio) audio.pause(); if (ctx) ctx.close(); el.remove(); },
+    };
+    return api;
+  }
+
+  root.VoiceCore = { mount };
+})(typeof window !== 'undefined' ? window : this);
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 's0', now: new Date(), sub: null, speaking: false, rollAt: Date.now(), tick: 0, cfg: false, saver: false, nav: false, voiceOn: true, warnOn: true, motionOn: true, cfgSel: 0, saverOn: true, saverAfter: 0, launchVoice: false, idleLeft: 30 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ now: new Date() }), 15000);
+    this.roll();
+    this.lastInput = Date.now();
+    this.idle = setInterval(() => {
+      const secs = [30, 60, 300][this.state.saverAfter];
+      const left = Math.max(0, Math.ceil(secs - (Date.now() - this.lastInput) / 1000));
+      if (left !== this.state.idleLeft) this.setState({ idleLeft: left });
+      if (this.state.saverOn && !this.state.saver && !this.state.cfg && Date.now() - this.lastInput > secs * 1000) this.enterSaver();
+    }, 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer); clearInterval(this.idle); clearInterval(this.rollTimer); clearTimeout(this.subTimer);
+    if (this.audio) this.audio.pause();
+    if (this._ac) this._ac.close();
+    if (this.core) { this.core.destroy(); this.core = null; }
+  }
+  roll() {
+    clearInterval(this.rollTimer);
+    this.setState({ rollAt: Date.now() });
+    this.rollTimer = setInterval(() => {
+      if (Date.now() - this.state.rollAt > 700) { clearInterval(this.rollTimer); this.setState({ tick: 0 }); return; }
+      this.setState({ tick: this.state.tick + 1 });
+    }, 42);
+  }
+  rollText(str) {
+    const k = Math.min(1, (Date.now() - this.state.rollAt) / 600);
+    if (k >= 1) return str;
+    const G = '#%&@$0123456789ABCDEFXZ<>/';
+    const n = str.length, locked = Math.floor(k * n);
+    let out = '';
+    for (let i = 0; i < n; i++) out += (i >= n - locked || str[i] === ' ') ? str[i] : G[Math.floor(Math.random() * G.length)];
+    return out;
+  }
+  enterSaver() { this.saverAt = Date.now(); this.setState({ saver: true, cfg: false }); }
+  exitSaver() { this.lastInput = Date.now(); if (this.state.saver) { this.setState({ saver: false }); this.roll(); } }
+  ac() {
+    if ((this.props.sound ?? true) === false) return null;
+    if (!this._ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this._ac = new A(); }
+    if (this._ac.state === 'suspended') this._ac.resume();
+    return this._ac;
+  }
+  blip(m, d, at, fm, vol) {
+    const c = this.ac(); if (!c) return;
+    const t = c.currentTime + (at || 0), f = 440 * Math.pow(2, (m - 69) / 12);
+    const car = c.createOscillator(), mod = c.createOscillator(), mg = c.createGain(), g = c.createGain();
+    car.frequency.value = f; mod.frequency.value = 2 * f;
+    mg.gain.setValueAtTime((fm ?? 1.5) * f, t); mg.gain.exponentialRampToValueAtTime(0.01, t + 0.03);
+    g.gain.setValueAtTime(vol ?? 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    mod.connect(mg); mg.connect(car.frequency); car.connect(g); g.connect(c.destination);
+    car.start(t); mod.start(t); car.stop(t + d + 0.05); mod.stop(t + d + 0.05);
+  }
+  tone(f, d, at, vol) {
+    const c = this.ac(); if (!c) return;
+    const t = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
+    if (typeof f === 'function') f(o.frequency, t); else o.frequency.value = f;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+  }
+  hiss(d, at, vol, freq) {
+    const c = this.ac(); if (!c) return;
+    const t = c.currentTime + (at || 0), n = Math.floor(c.sampleRate * d);
+    const buf = c.createBuffer(1, n, c.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+    const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = freq || 4000; bp.Q.value = 0.7;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+  }
+  sfx(kind) {
+    const mt = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    if (kind === 'move') { this.blip(81, 0.09, 0, 1.2, 0.07); return; }
+    if (kind === 'lock') {
+      this.tone((p, t) => { p.setValueAtTime(137, t); p.exponentialRampToValueAtTime(42, t + 0.25); }, 0.3, 0, 0.35);
+      [[1210, 0.5], [2717, 0.3], [4430, 0.18]].forEach(([f, a]) => this.tone(f, 0.25, 0, 0.05 * a));
+      this.blip(98, 0.12, 0.06, 1.5, 0.08); this.blip(93, 0.14, 0.12, 1.5, 0.08);
+      [86, 93, 100].forEach((m, i) => this.tone(mt(m), 0.7, 0.2 + i * 0.04, 0.045));
+      return;
+    }
+    if (kind === 'boot') {
+      this.tone((p, t) => { p.setValueAtTime(91, t); p.exponentialRampToValueAtTime(36, t + 1.2); }, 1.3, 0, 0.3);
+      this.hiss(1.0, 0, 0.05, 6000);
+      [62, 69, 74, 81].forEach((m, i) => this.blip(m + 12, 0.18, 0.5 + i * 0.12, 1.5, 0.08));
+      return;
+    }
+    if (kind === 'notice') {
+      this.hiss(0.35, 0, 0.05, 2600);
+      [86, 93, 100].forEach((m, i) => this.tone(mt(m), 0.8, 0.05 + i * 0.07, 0.05));
+      return;
+    }
+    this.hiss(0.45, 0, 0.07, 3200);
+    this.blip(74, 0.2, 0.02, 2, 0.13); this.blip(70, 0.3, 0.22, 2, 0.13); this.blip(74, 0.2, 0.55, 2, 0.1);
+    this.tone((p, t) => { p.setValueAtTime(90, t); p.exponentialRampToValueAtTime(40, t + 0.3); }, 0.35, 0, 0.25);
+  }
+  launch(id, name) {
+    this.sfx('lock');
+    if (this.state.launchVoice) { this.say(id, 'Answer', 'Launching ' + name + '.', 'none'); return; }
+    clearTimeout(this.subTimer);
+    this.setState({ sub: { tag: 'Answer', text: 'Launching ' + name + '.', warn: false }, speaking: false });
+    this.subTimer = setTimeout(() => this.setState({ sub: null }), 2200);
+  }
+  say(id, tag, text, kind) {
+    clearTimeout(this.subTimer);
+    if (this.audio) { this.audio.pause(); this.audio = null; }
+    if (kind !== 'none') this.sfx(kind);
+    this.setState({ sub: { tag, text, warn: kind === 'warn' }, speaking: false });
+    const urls = {
+      boot: '/_blob/f3e9387cce57496e83ebed5341f32ea6', ram: '/_blob/1fbb1d4dd562a560208af5095e7c9e85',
+      storage: '/_blob/5da811f1496a5fdcd40ff1308ce9e8eb', unstable: '/_blob/ac25d57d3af10aa79fa488d21704f741',
+      network: '/_blob/70506124bc87f77bfbead9d97004d395', restored: '/_blob/62d7e3f3c13a6272967bd67db53d333a',
+      stremio: '/_blob/c9531557d4f8f19bab8faff41f55a7b1', nuvio: '/_blob/da666b7630df85ed2b6abcf849db6688',
+      youtube: '/_blob/2335d66394808c276f57c51db62e8e65', bilibili: '/_blob/4dd970939326101151706dc21ced33c5',
+      resume: '/_blob/3523956fbd2a081e207d4afd7d855360',
+    };
+    const done = () => { this.setState({ speaking: false }); this.subTimer = setTimeout(() => this.setState({ sub: null }), 600); };
+    setTimeout(() => {
+      if ((this.props.sound ?? true) === false || !this.state.voiceOn || !urls[id]) { this.subTimer = setTimeout(() => this.setState({ sub: null }), 4000); return; }
+      const a = new Audio(urls[id]); this.audio = a;
+      a.onplay = () => this.setState({ speaking: true });
+      if (this.core) { this.core.speak(a).then(done); return; }
+      a.onended = done; a.onerror = done;
+      a.play().catch(done);
+    }, kind === 'none' || kind === 'lock' ? 380 : 650);
+  }
+  renderVals() {
+    const H = this.props.hue ?? 172, A = this.props.accent ?? 42;
+    const motion = (this.props.motion ?? true) && this.state.motionOn;
+    const { sel, now, sub, speaking } = this.state;
+    const line = 'hsl(' + H + ',100%,62%)', hot = 'hsl(' + H + ',70%,92%)', acc = 'hsl(' + A + ',100%,58%)';
+    const hsla = (l, a) => 'hsla(' + H + ',100%,' + l + '%,' + a + ')';
+    let seed = 11;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const cx = 960, cy = 350;
+    let rays = '', raysGold = '';
+    for (let i = 0; i < 170; i++) {
+      const a = (i / 170) * Math.PI * 2 + rnd() * 0.03, r0 = 150 + rnd() * 80, r1 = 600 + rnd() * 900;
+      const seg = 'M' + (cx + Math.cos(a) * r0).toFixed(1) + ' ' + (cy + Math.sin(a) * r0).toFixed(1) + 'L' + (cx + Math.cos(a) * r1).toFixed(1) + ' ' + (cy + Math.sin(a) * r1).toFixed(1);
+      if (i % 5 === 0) raysGold += seg; else rays += seg;
+    }
+    const R = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
+    let runes = ''; for (let i = 0; i < 46; i++) runes += R[(i * 7 + 3) % R.length];
+    let runes2 = ''; for (let i = 0; i < 66; i++) runes2 += R[(i * 11 + 5) % R.length];
+    const panels = [];
+    for (let i = 0; i < 22; i++) {
+      const a = rnd() * Math.PI * 2, d = 230 + rnd() * 200;
+      const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * 0.8;
+      const w = Math.round(14 + rnd() * 30), h = Math.round(8 + rnd() * 16), solid = rnd() > 0.55;
+      panels.push({ style: 'position: absolute; left: ' + x.toFixed(0) + 'px; top: ' + y.toFixed(0) + 'px; width: ' + w + 'px; height: ' + h + 'px; box-sizing: border-box; border: 1.5px solid rgba(240,255,250,0.85); background: rgba(235,255,248,' + (solid ? 0.75 : 0.12) + '); box-shadow: 0 0 8px rgba(220,255,240,0.7); --dx: ' + (Math.cos(a) * 260).toFixed(0) + 'px; --dy: ' + (Math.sin(a) * 200).toFixed(0) + 'px; --r: ' + (rnd() * 60 - 30).toFixed(0) + 'deg; animation-delay: -' + (rnd() * 8).toFixed(2) + 's; opacity: 0.8' });
+    }
+    const spots = [[6, 20, '40,220,180'], [14, 70, '255,180,70'], [4, 90, '40,220,180'], [28, 10, '255,180,70'], [70, 8, '40,200,220'], [93, 14, '40,220,180'], [97, 52, '255,180,70'], [88, 82, '40,220,180'], [62, 74, '255,180,70'], [36, 44, '40,220,180'], [82, 46, '255,210,120'], [20, 38, '255,210,120']];
+    const bokeh = spots.map(([x, y, c], i) => 'radial-gradient(circle at ' + x + '% ' + y + '%, rgba(' + c + ',' + (0.3 + (i % 3) * 0.07) + ') 0, rgba(' + c + ',0) ' + (80 + (i % 4) * 40) + 'px)').join(', ');
+    const act = (id, fn) => (e) => {
+      if (e && e.detail === 1) { if (this.state.sel !== id && this.state.nav) this.sfx('move'); this.setState({ sel: id }); return; }
+      fn();
+    };
+    const deco = (id) => {
+      const on = id === sel;
+      return {
+        selected: on,
+        border: on ? hot : hsla(62, 0.28),
+        bg: on ? hsla(50, 0.16) : 'rgba(1,8,12,0.72)',
+        pick: () => { if (this.state.sel !== id && this.state.nav) this.sfx('move'); this.setState({ sel: id }); },
+      };
+    };
+    const P = [['youtube', 'YouTube', 'VIDEO'], ['stremio', 'Stremio', 'DEBRID'], ['play', 'Play Store', 'STORE'], ['bilibili', 'bilibili', 'ANIME'], ['nuvio', 'Nuvio', 'DEBRID']];
+    // stand-ins for the real app banners: bright, flat brand-like fields, so the dimming reads true
+    const arts = ['#F4F4F2', '#17123A', '#F4F4F2', '#3D7BE0', '#0E2F2A'];
+    const inks = ['#D62A1E', '#B9A8FF', '#3A7D44', '#FFFFFF', '#5FE0C0'];
+    const shows = P.map(([vid, name, app], i) => ({
+      id: 's' + i, app, title: name, meta: 'App banner', tag: 'TGT 0' + (i + 1) + ' · LOCK',
+      art: arts[i], ink: inks[i],
+      ...deco('s' + i),
+      op: 's' + i === sel ? 1 : 0.42, filter: 's' + i === sel ? 'none' : 'saturate(0.55)', scale: 's' + i === sel ? 1.04 : 1,
+      open: act('s' + i, () => this.launch(vid, name)),
+    }));
+    const AP = [
+      ['stremio', 'Stremio', 'DEBRID', 1.5], ['nuvio', 'Nuvio', 'DEBRID', 1.5], ['youtube', 'YouTube', 'VIDEO', 1.5], ['bilibili', 'Bilibili', 'ANIME', 1.5],
+      ['inputs', 'Inputs', 'SRC', 1], ['clean', 'Clean up', 'BOOST', 1], ['settings', 'Settings', 'SYS', 1], ['apps', 'All apps', 'ALL', 1], ['cfg', 'Rafael', 'CFG', 1],
+    ];
+    const WP = [
+      ['Sample Show A', 'S2 · E7', 'NUVIO', 64, 200], ['Sample Movie B', '1H 12M LEFT', 'STREMIO', 38, 12], ['Sample Anime C', 'S1 · E11', 'NUVIO', 82, 330],
+      ['Sample Show D', 'S4 · E2', 'STREMIO', 15, 160], ['Sample Anime E', 'S1 · E3', 'BILIBILI', 51, 20], ['Sample Movie F', '24M LEFT', 'NUVIO', 90, 280],
+      ['Sample Show G', 'S1 · E1', 'STREMIO', 8, 100], ['Sample Show H', 'S3 · E9', 'NUVIO', 70, 230],
+    ];
+    const watch = WP.map(([title, ep, app, pct, h], i) => ({
+      id: 'w' + i, title, ep, app, pct: pct + '%',
+      art: 'linear-gradient(180deg, hsla(' + h + ',45%,30%,1) 0%, hsla(' + ((h + 40) % 360) + ',55%,12%,1) 70%, #020608 100%)',
+      ...deco('w' + i), op: 'w' + i === sel ? 1 : 0.7,
+      open: act('w' + i, () => this.launch(app.toLowerCase(), title)),
+    }));
+    const apps = AP.map(([id, name, code, flex]) => ({
+      id, name, code, flex: flex + ' 1 0', size: flex > 1 ? '28px' : '22px', ...deco(id),
+      open: act(id, id === 'cfg' ? () => { this.sfx('lock'); this.setState({ cfg: true }); } : () => this.launch(id, name)),
+    }));
+    const L = {
+      boot: ['Notice', 'System online. Welcome back.', 'boot'],
+      ram: ['Notice', 'Available memory is below 200 MB. Closing background apps is recommended.', 'notice'],
+      storage: ['Warning', 'Storage is almost full. Only 300 MB remain.', 'warn'],
+      unstable: ['Warning', 'System instability detected. An app has stopped responding. A restart is advised.', 'warn'],
+      network: ['Notice', 'Network connection lost. Attempting to reconnect.', 'notice'],
+      restored: ['Notice', 'Network connection restored.', 'notice'],
+    };
+    const fire = (id) => () => { const [t, x, k] = L[id]; this.roll(); this.say(id, t, x, k); };
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const onNav = (e) => {
+      const k = e.key;
+      this.lastInput = Date.now();
+      if (this.state.saver) { this.exitSaver(); e.preventDefault(); return; }
+      if (k === 'Escape' || k === 'Backspace') { this.setState({ cfg: false }); e.preventDefault(); return; }
+      if (this.state.cfg) {
+        if (k !== 'ArrowUp' && k !== 'ArrowDown') return;
+        const list = Array.from(e.currentTarget.querySelectorAll('[role=dialog] button'));
+        let i = list.indexOf(document.activeElement);
+        i = i < 0 ? 0 : Math.max(0, Math.min(list.length - 1, i + (k === 'ArrowDown' ? 1 : -1)));
+        if (this.state.nav) this.sfx('move');
+        list[i] && list[i].focus(); e.preventDefault(); return;
+      }
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(k)) return;
+      const btns = Array.from(e.currentTarget.querySelectorAll('button[data-nav]'));
+      const rows = [0, 1, 2].map((n) => btns.filter((b) => b.dataset.row === String(n)));
+      const el = document.activeElement;
+      let r = rows.findIndex((row) => row.includes(el));
+      e.preventDefault();
+      if (r < 0) { rows[0][0] && rows[0][0].focus(); return; }
+      let c = rows[r].indexOf(el);
+      if (k === 'ArrowLeft') c = Math.max(0, c - 1);
+      if (k === 'ArrowRight') c = Math.min(rows[r].length - 1, c + 1);
+      if (k === 'ArrowDown' || k === 'ArrowUp') {
+        const nr = Math.max(0, Math.min(2, r + (k === 'ArrowDown' ? 1 : -1)));
+        if (nr !== r) { c = Math.round((c / Math.max(1, rows[r].length - 1)) * (rows[nr].length - 1)); r = nr; }
+      }
+      rows[r][c] && rows[r][c].focus();
+    };
+    const rolled = (s) => this.rollText(s);
+    const subColor = sub && sub.warn ? acc : line;
+    return {
+      rootCls: this.state.saver ? 'saver' : '', hasSaver: this.state.saver, closeSaver: () => this.exitSaver(),
+      poke: () => { if (this.state.saver && Date.now() - (this.saverAt || 0) < 1200) return; if (this.state.saver) this.exitSaver(); else this.lastInput = Date.now(); },
+      saverDate: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][now.getDay()] + ' · ' + pad(now.getDate()) + ' ' + ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][now.getMonth()] + ' ' + now.getFullYear(),
+      hasCfg: this.state.cfg, closeCfg: () => this.setState({ cfg: false }),
+      cfgOpts: [['nav', 'Navigation sounds'], ['launchVoice', 'Speak on app launch'], ['voiceOn', 'Voice alerts'], ['warnOn', 'Warnings'], ['motionOn', 'Animated background'], ['saverOn', 'Screensaver']].map(([k, label]) => ({
+        label, value: this.state[k] ? 'ON' : 'OFF', color: this.state[k] ? acc : '#7FA9B3',
+        toggle: () => { this.setState({ [k]: !this.state[k] }); if (k === 'nav' && !this.state.nav) this.blip(81, 0.09, 0, 1.2, 0.07); },
+      })).concat([
+        { label: 'Screensaver after', value: ['30 S', '1 MIN', '5 MIN'][this.state.saverAfter], color: acc,
+          toggle: () => { this.lastInput = Date.now(); this.setState({ saverAfter: (this.state.saverAfter + 1) % 3 }); } },
+        { label: 'Preview screensaver', value: '▶', color: acc, toggle: () => this.enterSaver() },
+      ]),
+      saverCtl: [
+        { label: 'SCREENSAVER ' + (this.state.saverOn ? 'ON' : 'OFF'), color: this.state.saverOn ? acc : '#7FA9B3', border: this.state.saverOn ? acc : hsla(62, 0.28),
+          fire: () => { this.lastInput = Date.now(); this.setState({ saverOn: !this.state.saverOn }); } },
+        { label: 'AFTER ' + ['30 S', '1 MIN', '5 MIN'][this.state.saverAfter], color: '#CFF6FF', border: hsla(62, 0.28),
+          fire: () => { this.lastInput = Date.now(); this.setState({ saverAfter: (this.state.saverAfter + 1) % 3 }); } },
+        { label: 'PREVIEW ▶', color: '#CFF6FF', border: hsla(62, 0.28), fire: () => this.enterSaver() },
+      ],
+      saverIn: this.state.saverOn ? 'IDLE → SAVER ' + this.state.idleLeft + 'S' : 'SAVER DISABLED',
+      raysA: motion ? 'raysA' : '', raysB: motion ? 'raysB' : '',
+      onNav, shows, apps, watch,
+      setCore: (el) => { if (el && !this.core && window.VoiceCore) this.core = window.VoiceCore.mount(el, { palette: 'gold', geometry: 'both', centerY: 360, motion: motion }); },
+      scrollY: sel[0] === 'w' ? -420 : 0,
+      watchHint: sel[0] === 'w' ? 'FROM NUVIO · STREMIO · BILIBILI' : 'PRESS DOWN ▾', rays, raysGold, runes, runes2, panels, bokeh, line, hot,
+      gold: 'hsl(' + A + ',100%,62%)', drift: motion ? 'drift' : '', pulse: motion ? 'pulse' : '',
+      stage: 'hsl(' + ((H + 12) % 360) + ',70%,2.4%)', lift: 'hsla(' + ((H + 6) % 360) + ',65%,7%,1)',
+      dot: hsla(62, 0.16), glow: hsla(55, 0.55), lineSoft: hsla(62, 0.28), lineFaint: hsla(62, 0.16),
+      accentA: 'hsla(' + A + ',100%,70%,0.55)',
+      spinA: motion ? 'spin' : '', spinB: motion ? 'spinr' : '', yaw: motion ? 'yaw' : '',
+      title: rolled('RAFAEL'),
+      time: pad(now.getHours()) + ':' + pad(now.getMinutes()),
+      status: 'SYSTEM NOMINAL',
+      chips: [
+        { label: 'MEMORY FREE', value: rolled('717'), unit: 'MB', color: acc },
+        { label: 'STORAGE FREE', value: rolled('1.1'), unit: 'GB', color: acc },
+        { label: 'LINK', value: rolled('ETH'), unit: '1080P', color: acc },
+        { label: 'SYSTEM', value: rolled('A11'), unit: 'ARMV7', color: acc },
+      ],
+      log: [
+        { tag: 'Notice', text: 'Host analyzed. Hisense A4, Android 11, 2 GB memory.' },
+        { tag: 'Report', text: 'Idle processes suspended. Link stable.' },
+        { tag: 'Answer', text: 'Stremio, Nuvio, YouTube and Bilibili are ready.' },
+      ],
+      demos: [
+        { label: 'BOOT', fire: fire('boot') }, { label: 'LOW RAM', fire: fire('ram') }, { label: 'STORAGE', fire: fire('storage') },
+        { label: 'UNSTABLE', fire: fire('unstable') }, { label: 'NET LOST', fire: fire('network') }, { label: 'NET OK', fire: fire('restored') }
+      ],
+      hasSub: !!sub, subTag: sub ? sub.tag : '', subText: sub ? sub.text : '',
+      subColor, subBorder: sub && sub.warn ? 'hsla(' + A + ',100%,58%,0.5)' : hsla(62, 0.35),
+      bars: [0, 1, 2, 3].map((i) => ({ cls: speaking && motion ? 'bar' : '', delay: (-i * 0.09) + 's' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

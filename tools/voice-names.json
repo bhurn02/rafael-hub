@@ -1,0 +1,290 @@
+[
+{
+"id": "air.com.vudu.air.DownloaderTablet",
+"text": "Vudu.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.amazon.amazonvideo.livingroom",
+"text": "Prime Video.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.android.tv.settings",
+"text": "Settings.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.android.vending",
+"text": "Google Play Store.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.anilab.android.tv",
+"text": "AniLab.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.bstar.intl.tv",
+"text": "Bilibili.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.esaba.downloader",
+"text": "Downloader.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.google.android.play.games",
+"text": "Play Games.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.google.android.youtube.tv",
+"text": "YouTube.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.google.android.youtube.tvmusic",
+"text": "YouTube Music.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.jamdeo.tv.mediacenter",
+"text": "Media Center.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.jio.web.androidtv",
+"text": "JioSphere.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.mediatek.wwtv.tvcenter",
+"text": "Live TV.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.netflix.ninja",
+"text": "Netflix.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.nuvio.tv",
+"text": "Nuvio.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.pandora.android.atv",
+"text": "Pandora.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.peacocktv.peacockandroid",
+"text": "Peacock.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.stremio.one",
+"text": "Stremio.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.tubitv",
+"text": "Tubi.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "net.vidaatv.android.tv",
+"text": "Vidaa.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "net.vidaatv.hisense.android.tv",
+"text": "Vidaa.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "com.hisense.tv.protector",
+"text": "Protector.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "app_stremio",
+"text": "Stremio.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "app_nuvio",
+"text": "Nuvio.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "app_youtube",
+"text": "YouTube.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "app_bilibili",
+"text": "Bilibili.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "app_settings",
+"text": "Settings.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "app_all_apps",
+"text": "All apps.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "app_rafael",
+"text": "Rafael settings.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "opt_nav_sounds",
+"text": "Navigation sounds.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "opt_launch_voice",
+"text": "Speak on app launch.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "opt_voice",
+"text": "Voice alerts.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "opt_warnings",
+"text": "Warnings.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "opt_motion",
+"text": "Animated background.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "opt_speak_names",
+"text": "Speak names.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "opt_sensei",
+"text": "Call me Sensei.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "on",
+"text": "On.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "off",
+"text": "Off.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "app_inputs",
+"text": "Inputs.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "app_clean_up",
+"text": "Clean up.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "in_hdmi_1",
+"text": "H D M I 1.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "in_hdmi_2",
+"text": "H D M I 2.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "in_hdmi_3",
+"text": "H D M I 3.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "in_hdmi_4",
+"text": "H D M I 4.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "in_av",
+"text": "A V.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "in_pc",
+"text": "P C.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "in_composite",
+"text": "Composite.",
+"voice": "af_heart",
+"speed": 1.0
+},
+{
+"id": "fav_edit",
+"text": "Edit favorites.",
+"voice": "af_heart",
+"speed": 1.0
+}
+]

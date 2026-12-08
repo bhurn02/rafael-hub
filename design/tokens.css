@@ -1,0 +1,43 @@
+/* RAFAEL design tokens: the Rafael HUD look as CSS custom properties.
+   Values are copied from Hud.java and VoiceCore.java (see THEME.md, sections 2 to 4).
+   Fonts are bundled in app/assets/fonts and design/fonts (SIL Open Font License); never load them from a CDN. */
+
+@font-face { font-family: "Rajdhani"; font-weight: 300; src: url("../app/assets/fonts/Rajdhani-Light.ttf"); }
+@font-face { font-family: "Rajdhani"; font-weight: 500; src: url("../app/assets/fonts/Rajdhani-Medium.ttf"); }
+@font-face { font-family: "Rajdhani"; font-weight: 600 700; src: url("../app/assets/fonts/Rajdhani-SemiBold.ttf"); }
+@font-face { font-family: "Share Tech Mono"; src: url("../app/assets/fonts/ShareTechMono-Regular.ttf"); }
+
+:root {
+  /* HUD: text, lines, panels (Hud.java) */
+  --rafael-line: #3DFFE5;
+  --rafael-line-soft: rgb(61 255 229 / 0.28);
+  --rafael-hot: #DCF9F5;
+  --rafael-gold: #FFC53D;
+  --rafael-text: #E6FBFF;
+  --rafael-muted: #9FC9D3;
+  --rafael-dim: #7FA9B3;
+  --rafael-plate: rgb(1 8 16 / 0.78);
+  --rafael-bg: #02090B;
+
+  /* Voice core, "Ultimate gold" (VoiceCore.java) */
+  --core-gold: #FFB31F;
+  --core-hot: #FFE9A8;
+  --core-teal: #52D7E8;
+  --core-white: #FFFDF4;
+  --core-ground-1: #5A2A06;
+  --core-ground-2: #2A1003;
+  --core-ground-3: #0B0502;
+
+  /* Type */
+  --font-display: "Rajdhani", system-ui, sans-serif;   /* 300 titles, 500 body, 600 labels */
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --tracking-title: 0.4em;
+  --tracking-mono: 0.15em;
+}
+
+/* Panel: a dark plate with a soft teal border and corner brackets on focus. */
+.rafael-plate { background: var(--rafael-plate); border: 1px solid var(--rafael-line-soft); color: var(--rafael-text); }
+.rafael-plate:focus-visible { outline: 2px solid var(--rafael-line); outline-offset: 6px; }
+.rafael-tag { font: 600 0.85rem var(--font-display); color: var(--rafael-line); }   /* 《Notice》《Answer》《Report》 */
+.rafael-tag.warn { color: var(--rafael-gold); }
+.rafael-hint { font: 0.8rem var(--font-mono); letter-spacing: var(--tracking-mono); color: var(--rafael-dim); text-transform: uppercase; }

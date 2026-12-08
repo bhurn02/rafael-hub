@@ -1,0 +1,40 @@
+# build output
+out/
+*.apk
+*.idsig
+# signing key: never commit
+*.keystore
+*.jks
+# large rendered media (re-render with video/render.mjs)
+video/**/*.mp4
+video/frames*/
+*.png.tmp
+# API keys (Trakt, TMDB): never commit
+secrets.properties
+# Added by code-review-graph
+.code-review-graph/
+
+# >>> project-studio
+# Log, temp and backup files
+*.log
+*.tmp
+*.backup
+*.bak
+# Local secrets
+.env
+.env.local
+# Knowledge Graph Outputs
+graphify-out/
+# Machine-local MCP registrations (absolute paths; run code-review-graph install per machine)
+.mcp.json
+.cursor/mcp.json
+# Git worktrees and agent scratch
+.worktrees/
+.superpowers/
+# OS junk
+.DS_Store
+Thumbs.db
+# <<< project-studio
+
+# Personal prompt logs (see the prompt-log skill; logs live in ~/.claude/prompt-logs)
+.claude/prompts-log-*.md

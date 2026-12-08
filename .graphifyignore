@@ -1,0 +1,32 @@
+node_modules/
+out/
+video/retired/
+.git/
+.worktrees/
+graphify-out/
+.code-review-graph/
+.superpowers/
+
+# Signing and secrets
+*.keystore
+*.jks
+secrets.properties
+.env
+.env*
+
+# Binary, media and generated assets
+*.apk
+*.idsig
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
+*.mp3
+*.ogg
+*.ttf
+*.pdf
+*.txt
+docs/assets/
+app/assets/

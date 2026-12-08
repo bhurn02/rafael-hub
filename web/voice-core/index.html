@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafael voice core</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0B0502;color:#FFF6E2;font-family:Rajdhani,system-ui,sans-serif}
+#stage{position:fixed;inset:0}
+header{position:fixed;left:4vw;top:5vh;pointer-events:none}
+h1{margin:0;font-weight:300;font-size:clamp(28px,4vw,56px);letter-spacing:.4em;line-height:1}
+.state{font-family:'Share Tech Mono',monospace;letter-spacing:3px;color:#FFE9A8}
+nav{position:fixed;left:4vw;bottom:5vh;display:flex;flex-direction:column;gap:8px;width:min(300px,80vw)}
+nav button,nav select{min-height:44px;padding:0 16px;background:rgba(12,6,0,.62);border:1px solid hsla(40,100%,60%,.45);color:#FFF6E2;font:600 18px Rajdhani,sans-serif;text-align:left;cursor:pointer}
+nav button:focus-visible,nav select:focus-visible{outline:2px solid #FFF6D8;outline-offset:3px}
+#sub{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);max-width:min(1000px,60vw);padding:12px 24px;background:rgba(12,6,0,.72);border:1px solid hsla(40,100%,60%,.45);font-size:clamp(18px,1.6vw,26px);display:none}
+#sub b{color:#FFE9A8;letter-spacing:3px;margin-right:12px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<header><h1>RAFAEL</h1><div class="state" id="state">VOICE CORE · STANDBY</div></header>
+<nav aria-label="Demo">
+  <select id="pal" aria-label="Palette"><option value="gold">Ultimate gold</option><option value="teal">Wise One teal</option></select>
+  <select id="geo" aria-label="Geometry"><option value="both">Diamond + hexagram</option><option value="diamond">Diamond</option><option value="hexagram">Hexagram</option></select>
+  <button id="listen">Listen</button>
+  <button data-clip="boot" data-text="System online. Welcome back." data-tag="Notice">System online</button>
+  <button data-clip="ram" data-text="Available memory is below 200 MB. Closing background apps is recommended." data-tag="Notice">Low memory</button>
+  <button data-clip="stremio" data-text="Launching Stremio." data-tag="Answer">Launch Stremio</button>
+</nav>
+<div id="sub" role="status"></div>
+<script src="voice-core.js"></script>
+<script>
+{
+  // Clips: the Kokoro af_heart lines bundled with the TV app. Point this anywhere.
+  const CLIPS = '../../app/assets/voice/';
+  const stage = document.getElementById('stage'), sub = document.getElementById('sub'), state = document.getElementById('state');
+  let core;
+  const make = () => { if (core) core.destroy(); core = VoiceCore.mount(stage, { palette: pal.value, geometry: geo.value }); };
+  const show = (tag, text) => { sub.style.display = text ? 'block' : 'none'; sub.innerHTML = ''; if (!text) return; const b = document.createElement('b'); b.textContent = '《' + tag + '》'; sub.append(b, text); };
+  const pal = document.getElementById('pal'), geo = document.getElementById('geo'), listen = document.getElementById('listen');
+  pal.onchange = geo.onchange = make;
+  let listening = false;
+  listen.onclick = () => { listening = !listening; core.listen(listening); listen.textContent = listening ? 'Stop listening' : 'Listen';
+    state.textContent = 'VOICE CORE · ' + (listening ? 'LISTENING' : 'STANDBY'); show('Listening', listening ? 'Awaiting your command…' : ''); };
+  document.querySelectorAll('[data-clip]').forEach((b) => b.onclick = async () => {
+    listening = false; listen.textContent = 'Listen'; core.listen(false);
+    state.textContent = 'VOICE CORE · SPEAKING'; show(b.dataset.tag, b.dataset.text);
+    await core.speak(CLIPS + b.dataset.clip + '.ogg');
+    state.textContent = 'VOICE CORE · STANDBY'; setTimeout(() => show('', ''), 900);
+  });
+  make();
+}
+</script>
+</body>
+</html>

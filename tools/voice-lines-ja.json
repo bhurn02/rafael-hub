@@ -1,0 +1,58 @@
+[
+ {
+  "id": "boot_ja",
+  "replaces": "boot",
+  "voice": "jf_alpha",
+  "speed": 1.0,
+  "text": "システム起動。おかえりなさい、先生。",
+  "phonemes": "ɕisɨtemɯ kʲidoː. okaeɾʲinasai, seɴseː."
+ },
+ {
+  "id": "analysis_ja",
+  "replaces": "analysis",
+  "voice": "jf_alpha",
+  "speed": 1.0,
+  "text": "了解しました、先生。ホーム画面の解析を開始します。",
+  "phonemes": "ɾʲoːkai ɕi maɕita, seɴseː. hoːmɯ ɡameɴ no kaisekʲi o kaiɕi ɕi masɨ."
+ },
+ {
+  "id": "report_ja",
+  "replaces": "report",
+  "voice": "jf_alpha",
+  "speed": 1.0,
+  "text": "報告します、先生。現在のシステム状態です。",
+  "phonemes": "hoːkokɯ ɕi masɨ, seɴseː. ɡeɴʣai no ɕisɨtemɯ ʥoːtai desɨ."
+ },
+ {
+  "id": "clean_ja",
+  "replaces": "clean",
+  "voice": "jf_alpha",
+  "speed": 1.0,
+  "text": "先生、クリーンアップが完了しました。",
+  "phonemes": "seɴseː, kɯɾʲiːɴ aʔpɯ ɡa kanɾʲoː ɕi maɕita."
+ },
+ {
+  "id": "not_heard_ja",
+  "replaces": "not_heard",
+  "voice": "jf_alpha",
+  "speed": 1.0,
+  "text": "すみません、先生。もう一度お願いします。",
+  "phonemes": "sɨmʲimaseɴ, seɴseː. moː iʨido oneɡai ɕi masɨ."
+ },
+ {
+  "id": "cleaning_ja",
+  "replaces": "cleaning",
+  "voice": "jf_alpha",
+  "speed": 1.0,
+  "text": "了解しました、先生。アプリを停止して、キャッシュを消去します。",
+  "phonemes": "ɾʲoːkai ɕi maɕita, seɴseː. apɯɾʲi o teːɕi ɕite, kʲaʔɕɨ o ɕoːkʲo ɕi masɨ."
+ },
+ {
+  "id": "clean_partial_ja",
+  "replaces": "clean_partial",
+  "voice": "jf_alpha",
+  "speed": 1.0,
+  "text": "先生、クリーンアップは一部のみ完了しました。テレビの確認画面で、ラファエルを許可してください。",
+  "phonemes": "seɴseː, kɯɾʲiːɴ aʔpɯ βa iʨibɯ nomʲi kanɾʲoː ɕi maɕita. teɾebʲi no kakɯɲiɴ ɡameɴ de, ɾaɸaeɾɯ o kʲoka ɕite kɯdasai."
+ }
+]
