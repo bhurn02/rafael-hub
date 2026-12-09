@@ -26,7 +26,8 @@
 3. No em dashes or en dashes in prose, copy, alt text, metadata or comments. Use a colon, comma, middle dot, or "to"
 4. No generic purple, violet, indigo or blue AI gradients or gradient text; the theme's gold and teal light comes from the voice core palette (project-studio guardrail)
 5. Every focusable tile is reachable by D-pad and speaks its name when Speak names is on (source: `Audio.sayName`)
-6. Naming: wherever "Rafael, the Great Sage" is named for the public (README, prompts, repo description, posts), name the series too: *That Time I Got Reincarnated as a Slime* (転生したらスライムだった件, *Tensei Shitara Slime Datta Ken*), so people outside the fandom recognize him (source: owner 2026-12-09)
+6. Naming: wherever "Rafael, the Great Sage" is named for the public (README, prompts, repo description, posts), name the series too: *That Time I Got Reincarnated as a Slime* (転生したらスライムだった件, *Tensei Shitara Slime Datta Ken*), so people outside the fandom recognize her (source: owner 2026-12-09)
+7. Rafael is female: use she, her and herself in every doc, caption, post and comment, never he, his or him (source: owner 2026-12-09)
 
 ## 4. Documentation & Memory
 

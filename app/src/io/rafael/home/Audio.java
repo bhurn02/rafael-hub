@@ -73,7 +73,7 @@ final class Audio {
         if (id != null) pool.play(id, v, v, 1, 0, 1f);
     }
 
-    /** Plays assets/voice/<id>.ogg if the voice is on. Rafael never talks over himself: a line asked for
+    /** Plays assets/voice/<id>.ogg if the voice is on. Rafael never talks over herself: a line asked for
      *  while another plays waits for it to finish; if several wait, only the latest is kept. */
     void say(String id) {
         if (!on(ctx, VOICE)) return;

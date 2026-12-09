@@ -5,7 +5,7 @@
 
 ## 1. Who it is for
 
-**Primary: anime fans of *That Time I Got Reincarnated as a Slime* (転生したらスライムだった件, Tensei Shitara Slime Datta Ken, Tensura) who want Rafael, the Great Sage, running their TV.** Naming: wherever Rafael, the Great Sage, is named for the public, name the series too, in English and Japanese, so people outside the fandom recognize him (owner, 2026-12-09). They own an Android TV or Google TV, watch through Stremio, Nuvio, YouTube or Bilibili, and may never have opened a terminal. They find things on r/TenseiSlime, anime Facebook groups, Instagram and Threads reels, and r/AndroidTV. (source: owner, launch intake 2026-12-08 19:16:07; app list from `MainActivity.java:46-49`)
+**Primary: anime fans of *That Time I Got Reincarnated as a Slime* (転生したらスライムだった件, Tensei Shitara Slime Datta Ken, Tensura) who want Rafael, the Great Sage, running their TV.** Naming: wherever Rafael, the Great Sage, is named for the public, name the series too, in English and Japanese, so people outside the fandom recognize her (owner, 2026-12-09). They own an Android TV or Google TV, watch through Stremio, Nuvio, YouTube or Bilibili, and may never have opened a terminal. They find things on r/TenseiSlime, anime Facebook groups, Instagram and Threads reels, and r/AndroidTV. (source: owner, launch intake 2026-12-08 19:16:07; app list from `MainActivity.java:46-49`)
 
 **Secondary: tinkerers with a coding agent** (Claude Code, Cursor, Codex, Grok, Gemini CLI) who want to point the agent at a repo and get a themed home screen on their own TV model. They look on GitHub, Hacker News and AI-tool directories. (source: owner, launch intake)
 
@@ -26,7 +26,7 @@ The owner's Hisense A4 (Android 11, ARMv7, 2 GB RAM) was slow. They asked Claude
 | FLauncher | Open-source minimal launcher | Same, plus Stremio and Trakt Continue watching (ADR-004) |
 | [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | Debloat any Android TV and install an Apple TV-style launcher via a coding-agent prompt | Shares the agent-driven setup and the nothing-uninstalled restore; RAFAEL is a fan theme with a personality, not a debloater |
 | [free-my-tv](https://github.com/simbasjungles/free-my-tv) | Ad-free home for Google TV, LG webOS, Samsung Tizen; trending picks, weather | RAFAEL targets one fandom and character; Android TV only today |
-| [couch-tv](https://github.com/Seagey/couch-tv) | Own home screen plus a phone remote, scenes, Keep watching | RAFAEL's hook is Rafael himself: voice lines, listening, Great Sage HUD |
+| [couch-tv](https://github.com/Seagey/couch-tv) | Own home screen plus a phone remote, scenes, Keep watching | RAFAEL's hook is Rafael herself: voice lines, listening, Great Sage HUD |
 
 (sources: the three repos' READMEs and descriptions fetched with `gh api` on 2026-12-08; RAFAEL facts from the ADRs listed)
 
@@ -157,21 +157,21 @@ Left out, with reasons: skills.sh, awesome-claude-skills, Cursor directories and
 
 **Pre-post:** read the sidebar for fan-content and self-promotion rules and pick the fan-work or OC flair if one exists. Attach `docs/assets/demo.gif` (or the promo once re-rendered) as the post media if the subreddit allows video or GIF posts; otherwise post the link.
 
-**Title:** I turned my TV's home screen into Rafael (Great Sage). He talks, listens when I hold OK, and actually frees up memory
+**Title:** I turned my TV's home screen into Rafael (Great Sage). She talks, listens when I hold OK, and actually frees up memory
 
 **Body:**
 
 > Report. Home screen analysis complete.
 
-My Android TV was slow and its home screen was full of rows I never picked, so I asked an AI coding assistant to help me fix it. A few hours later the TV boots into Rafael instead: a glowing core of glyph rings that pulses while he speaks, a log of his last lines, and a "take over" command. Hold OK, say "take over", and Rafael analyses the TV, then runs Clean up and reports how much memory he freed.
+My Android TV was slow and its home screen was full of rows I never picked, so I asked an AI coding assistant to help me fix it. A few hours later the TV boots into Rafael instead: a glowing core of glyph rings that pulses while she speaks, a log of her last lines, and a "take over" command. Hold OK, say "take over", and Rafael analyses the TV, then runs Clean up and reports how much memory she freed.
 
-He reads out the app names as you move, answers every action ("Application stopped."), and there is a "Call me Sensei" setting where he greets you in Japanese as 先生.
+She reads out the app names as you move, answers every action ("Application stopped."), and there is a "Call me Sensei" setting where she greets you in Japanese as 先生.
 
 It is a free fan project for Android TV and Google TV (Android 8.0 or newer). It is not official: the art and glyphs are original, and the voice is a synthetic text-to-speech voice, not the anime's voice actor. Nothing on the TV gets uninstalled, and there is a script to go back to the normal home screen.
 
 GitHub (APK and setup): https://github.com/bhurn02/rafael-hub
 
-If you have a coding agent, you can paste one prompt from the repo and it will set Rafael up on your own TV model. Which lines would you want him to say next?
+If you have a coding agent, you can paste one prompt from the repo and it will set Rafael up on your own TV model. Which lines would you want her to say next?
 
 ### D2 · r/AndroidTV · DRAFT
 
@@ -284,7 +284,7 @@ Video: `out/promo/rafael-reels-sensei-20s.mp4` (20 s, 1080x1920, 30 fps, Sensei 
 
 **TikTok** (link in bio; caption links are not clickable):
 
-The Great Sage now runs my TV. I turned my Android TV home screen into Rafael from That Time I Got Reincarnated as a Slime (転生したらスライムだった件). Hold OK, say "take over", and he analyses the TV and cleans up its memory, calling me Sensei. It's free and open source, and you can rebuild it for your own TV by pasting one prompt into an AI coding agent. Repo link in bio.
+The Great Sage now runs my TV. I turned my Android TV home screen into Rafael from That Time I Got Reincarnated as a Slime (転生したらスライムだった件). Hold OK, say "take over", and she analyses the TV and cleans up its memory, calling me Sensei. It's free and open source, and you can rebuild it for your own TV by pasting one prompt into an AI coding agent. Repo link in bio.
 
 #tensura #転スラ #rimuru #greatsage #androidtv #googletv #animetok #opensource
 
@@ -292,13 +292,13 @@ TikTok notes: turn on the AI-generated content label (the voice is synthetic); p
 
 **Instagram Reels** (link in bio; also add the repo as a Link sticker on a Story that shares the Reel):
 
-The Great Sage now runs my TV. 🫧 Rafael from That Time I Got Reincarnated as a Slime (転生したらスライムだった件) is my Android TV home screen: hold OK, say "take over", and he analyses the TV and frees its memory. Free and open source, link in bio.
+The Great Sage now runs my TV. 🫧 Rafael from That Time I Got Reincarnated as a Slime (転生したらスライムだった件) is my Android TV home screen: hold OK, say "take over", and she analyses the TV and frees its memory. Free and open source, link in bio.
 
 #tensura #転スラ #rimuru #greatsage #androidtv #googletv #anime #animefan
 
 **Facebook Reels** (page, then anime groups that allow self-promotion; links work in the post):
 
-I made my Android TV's home screen into Rafael, the Great Sage, from That Time I Got Reincarnated as a Slime (転生したらスライムだった件). He reads out each app as I move, listens when I hold OK, and on "take over" he analyses the TV and frees its memory. There is a setting where he calls you Sensei in Japanese.
+I made my Android TV's home screen into Rafael, the Great Sage, from That Time I Got Reincarnated as a Slime (転生したらスライムだった件). She reads out each app as I move, listens when I hold OK, and on "take over" she analyses the TV and frees its memory. There is a setting where she calls you Sensei in Japanese.
 
 It is a free, open-source fan project for Android TV and Google TV (Android 8.0 or newer), with original art and a synthetic voice, not the anime's. Download it, or have your AI agent build it for your TV: https://github.com/bhurn02/rafael-hub
 
