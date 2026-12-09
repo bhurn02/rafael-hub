@@ -17,7 +17,7 @@
 ## Now
 
 - **Active:** launch run done (L1 to L4); repo public; L4 drafts await the owner word for word
-- **Resume:** owner posts L4 drafts in checklist order (`docs/rafael-hub/04-launch-plan.md`, L4); re-render the promo for FB/Threads/IG
+- **Resume:** owner posts L4 drafts in checklist order (`docs/rafael-hub/04-launch-plan.md`, L4); re-render the promo for TikTok/FB/Threads/IG
 - **Queued decisions:** none
 - **Open items:** 3 in `04-current-sprint.md`
 

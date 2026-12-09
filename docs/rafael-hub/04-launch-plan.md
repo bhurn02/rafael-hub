@@ -96,7 +96,7 @@ Scrub in L2/L3: the owner's TV IP default in docs becomes `<your TV IP>` (script
 - Reddit: r/TenseiSlime, r/AndroidTV, r/ClaudeAI (each to its rules)
 - Show HN
 - Awesome lists (Android TV) and AI skill or agent directories, as pull-request summaries
-- Facebook, Threads and Instagram: captions drafted to go with a video highlight the owner will cut with a video content creator skill from `docs/assets/demo.gif` and `scripts/record.ps1` footage
+- TikTok, Facebook, Threads and Instagram: captions drafted (TikTok added 2026-12-09 by the owner for its wider markets and views) to go with a video highlight the owner will cut with a video content creator skill from `docs/assets/demo.gif` and `scripts/record.ps1` footage
 
 ## L2 fact-check (2026-12-08 19:51:37)
 
@@ -139,7 +139,7 @@ Drafts only. Nothing here has been posted, submitted or opened as a pull request
 | # | Channel | Why this one | Status | Draft |
 |---|---|---|---|---|
 | 1 | r/TenseiSlime | Primary audience: fans who know Rafael | ready (check the sidebar first) | D1 |
-| 2 | Facebook, Threads, Instagram (Reels) | Fans find things through reels; the 20 s Sensei promo was made for this | later: re-render `out/promo/rafael-reels-sensei-20s.mp4` (deleted; steps in `video/promo/README.md`) | D7 |
+| 2 | TikTok, Facebook, Threads, Instagram (Reels) | Fans find things through short video; TikTok reaches the most markets and views (owner, 2026-12-09); the 20 s Sensei promo was made for this. Post TikTok first | later: re-render `out/promo/rafael-reels-sensei-20s.mp4` (deleted; steps in `video/promo/README.md`) | D7 |
 | 3 | r/AndroidTV | Owners of the hardware; launcher threads are common there | ready (check the sidebar first) | D2 |
 | 4 | Awesome-Android-TV-FOSS-Apps (`Generator`, 1,719 stars, updated 2026-12-08), section Launcher | The main FOSS list for Android TV; already lists AI-assisted launchers with the ✴️ mark | ready | D5 |
 | 5 | r/ClaudeAI | Secondary audience: coding-agent tinkerers; the build story is the hook | ready (check the sidebar first) | D3 |
@@ -276,9 +276,17 @@ My TV was slow, so I asked Claude Code to connect to it over adb. It ended with 
 - First paragraph: My Hisense A4 has 2 GB of RAM and lagged on every menu. One evening I opened Claude Code and typed "can you find my tv and connect to it?" It found the TV on my Wi-Fi in a few minutes, and by the end of the afternoon the TV booted into a home screen that talks back in the voice of Rafael, the Great Sage. This is how that went, with the prompts, and how your own agent can repeat it.
 - Sections: Connecting over network adb · Backing up before touching anything · Tuning a 2 GB TV · Mockups to app (glyph rings, the voice core) · A voice that is not an actor's (Kokoro) · Clean up through the TV's own adb · What still needs a PC · Packaging it as `PROMPT.md` and `THEME.md` · Going back
 
-### D7 · Facebook, Threads, Instagram captions · DRAFT (later: re-render the promo)
+### D7 · TikTok, Facebook, Threads, Instagram captions · DRAFT (later: re-render the promo)
 
 Video: `out/promo/rafael-reels-sensei-20s.mp4` (20 s, 1080x1920, Sensei voice, English captions). It was deleted from `out/`; re-render it with `video/promo/README.md` first.
+
+**TikTok:**
+
+Sensei, your TV's home screen has been taken over. Rafael, the Great Sage, from That Time I Got Reincarnated as a Slime (転生したらスライムだった件) now runs my Android TV. Hold OK, say "take over", and he analyses the TV, then cleans up its memory. Free fan project, link in bio.
+
+#tensura #転スラ #rimuru #greatsage #androidtv #googletv #anime #animetok #techtok
+
+TikTok notes: post natively (not a cross-post with another app's watermark); turn on the AI-generated content label, since the voice is synthetic; the link goes in the bio, not the caption. `UNVERIFIED(check TikTok's current rules on links and AI labels before posting)`.
 
 **Instagram Reels:**
 

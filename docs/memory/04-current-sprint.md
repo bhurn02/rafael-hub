@@ -24,7 +24,7 @@ Recent commits (`git log --oneline -15`): bb7e56d docs D3 captures · 4a010d0 do
 - **Audience:** Tensura (That Time I Got Reincarnated as a Slime) fans who want Rafael on their TV; secondary: coding-agent tinkerers
 - **Goal:** fans rebuild it with AI (`PROMPT.md` + `THEME.md`); APK via GitHub Release is secondary
 - **README template:** Gathin23/cleanyourtv structure (Start here table, How it works, prompt Quick start, What you get, Restoring, Questions)
-- **Channels (L4, drafts only):** Reddit (r/TenseiSlime, r/AndroidTV, r/ClaudeAI), Show HN, awesome lists and AI directories, FB/Threads/IG captions for the owner's video highlight
+- **Channels (L4, drafts only):** Reddit (r/TenseiSlime, r/AndroidTV, r/ClaudeAI), Show HN, awesome lists and AI directories, TikTok/FB/Threads/IG captions for the owner's video highlight (TikTok added 2026-12-09, posted first)
 - **Owner actions:** done (repo public 2026-12-09, plan signed); next: approve and post each L4 draft
 - **Earlier runs:** [docs README](archive/2026-12-08-docs-readme-run.md) (parked, D4 folds into L2) · [icm-setup](archive/2026-12-08-icm-setup-run.md) (done)
 
