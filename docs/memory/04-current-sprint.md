@@ -1,6 +1,6 @@
 # RAFAEL Hub Current Sprint
 
-**Updated:** 2026-12-09 00:28:52 (L4 distribution kit)
+**Updated:** 2026-12-09 22:30:00 (promo re-render)
 **Branch:** main
 **Read when:** at session start and before any change. Batch detail lives in `log/`; closed history in `archive/`.
 
@@ -42,6 +42,7 @@ Recent commits (`git log --oneline -15`): bb7e56d docs D3 captures · 4a010d0 do
 | L3b History swap (ADR-012) | done | d7b1900 | 2026-12-09: old repo renamed `bhurn02/rafael-hub-archive` (private, full history); new private `bhurn02/rafael-hub` holds one commit under the noreply author; local main follows it. Commit SHAs above this row live only in the archive and the bundle |
 | L3c Release | done | 0cdec97 | 2026-12-09: description (series in English and Japanese) and 11 topics set; v1.0 release with `RAFAEL.apk` (SHA-256 A36BA712...2C95), repo still private; owner flips to public |
 | L4 Distribution kit | done | | 2026-12-09 00:28:52: repo public (owner); 10-row checklist and drafts D1 to D7 in the launch plan, nothing posted; ready: r/TenseiSlime, r/AndroidTV, r/ClaudeAI, Show HN (risk note), Awesome-Android-TV-FOSS-Apps PR, X and Dev.to; later: FB/Threads/IG (promo render deleted, re-render), awesome-claude-code (wants users first), Product Hunt, package registries; Reddit rules UNVERIFIED (fetch refused); launch, directory-submissions, community-marketing, social, copy-editing, stop-slop inline |
+| Promo re-render for TikTok, Reels, FB, Threads | done | | 2026-12-09 22:30:00: `out/promo/rafael-reels-sensei-20s.mp4` re-rendered (20 s, 1080x1920, -14.1 LUFS); first-second hook names the series, end card adds "Free and open source" and the repo URL above the app UI strip; D7 captions rewritten per platform (TikTok first, link in bio on TikTok and IG, link in post on FB and Threads); social skill inline; owner to review and post |
 
 ## Done: BL-MKT-001 (queued by the owner 2026-12-08 23:40:04)
 

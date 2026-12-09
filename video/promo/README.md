@@ -4,10 +4,10 @@ A 20 second, 1080x1920, 30 fps vertical promo for Reels, Shorts and TikTok. Rafa
 
 | Time | Scene | Voice |
 |---|---|---|
-| 0.0 to 3.0 s | Voice core, RAFAEL wordmark | `boot_ja`: System online. Welcome back, Sensei. |
+| 0.0 to 3.0 s | Voice core, RAFAEL wordmark, hook "The Great Sage now runs my TV" with the series name | `boot_ja`: System online. Welcome back, Sensei. |
 | 3.0 to 7.9 s | Real TV footage: hold OK, listening, analysis | `analysis_ja`: Understood, Sensei. Starting home screen analysis. |
 | 7.9 to 16.3 s | Real TV footage: take over, cleaning, complete | `cleaning_ja`, then `clean_ja` |
-| 16.3 to 20.0 s | End card: a home screen for Android TV | none |
+| 16.3 to 20.0 s | End card: a home screen for Android TV, free and open source, repo URL (kept above the bottom strip TikTok and Reels cover) | none |
 
 ## Render
 

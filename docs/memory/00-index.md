@@ -1,6 +1,6 @@
 # 00 Memory Index (always loaded)
 
-**Updated:** 2026-12-09 00:28:52 (L4 distribution kit)
+**Updated:** 2026-12-09 22:30:00 (promo re-render)
 **How it works:** like a skill. This file and `03-rules.md` load every session through `AGENTS.md` and `CLAUDE.md`. The index files below hold one line per item; detail files open only when the task touches them.
 
 ## Files
@@ -17,7 +17,7 @@
 ## Now
 
 - **Active:** launch run done (L1 to L4); repo public; L4 drafts await the owner word for word
-- **Resume:** owner posts L4 drafts in checklist order (`docs/rafael-hub/04-launch-plan.md`, L4); re-render the promo for TikTok/FB/Threads/IG
+- **Resume:** owner posts L4 drafts in checklist order (`docs/rafael-hub/04-launch-plan.md`, L4); promo re-rendered for TikTok/IG/FB/Threads (D7), owner reviews and posts
 - **Queued decisions:** none
 - **Open items:** 3 in `04-current-sprint.md`
 
